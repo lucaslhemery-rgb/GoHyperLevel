@@ -1,23 +1,24 @@
 import { JOURNEY, MODULE_TOURS, GROUPS, TOURS } from './catalog';
 import { HANDBOOK_EN } from './handbook.en';
 import { HANDBOOK_ES } from './handbook.es';
+import { HANDBOOK_FR } from './handbook.fr';
 import { translateTour } from './localize';
 import { slug } from './slug';
 import type { Tour } from './types';
 
 /**
  * The printable handbook: the whole journey „Firma übernehmen“ as Markdown, generated from the same
- * data as the tours – in German (the tours' own language), English and Spanish (texts from handbook.en.ts / handbook.es.ts).
- * The academy renders it (print → PDF); docs/handbook.de.md, docs/handbook.md and docs/handbook.es.md are copies of it,
+ * data as the tours – in German (the tours' own language), English, Spanish and French (texts from handbook.en.ts / handbook.es.ts / handbook.fr.ts).
+ * The academy renders it (print → PDF); docs/handbook.de.md, docs/handbook.md, docs/handbook.es.md and docs/handbook.fr.md are copies of it,
  * written by `npm run docs:gen` – tests/academy.test.ts makes sure the copies stay up to date.
  */
 
-export type HandbookLang = 'de' | 'en' | 'es';
+export type HandbookLang = 'de' | 'en' | 'es' | 'fr';
 /** The languages the tours are translated into (German is the original). */
 export type TourLang = Exclude<HandbookLang, 'de'>;
 
-/** The tour dictionaries: every German tour text → its translation (handbook.en.ts, handbook.es.ts). */
-const DICTS: Record<TourLang, Record<string, string>> = { en: HANDBOOK_EN, es: HANDBOOK_ES };
+/** The tour dictionaries: every German tour text → its translation (handbook.en.ts, handbook.es.ts, handbook.fr.ts). */
+const DICTS: Record<TourLang, Record<string, string>> = { en: HANDBOOK_EN, es: HANDBOOK_ES, fr: HANDBOOK_FR };
 
 const SECTIONS: Record<string, string> = {
   agency: 'Agentur',
@@ -357,9 +358,122 @@ const TABS_ES: Record<string, string> = {
   'apps/direct': 'Conexiones directas',
 };
 
+/** The French names of the areas and tabs, as the French app shows them. */
+const SECTIONS_FR: Record<string, string> = {
+  agency: 'Agence',
+  dashboard: 'Tableau de bord',
+  boards: 'Boards',
+  reports: 'Rapports',
+  project: 'Projet',
+  conversations: 'Conversations',
+  calls: 'Appels',
+  calendars: 'Agenda',
+  contacts: 'Contacts',
+  companies: 'Entreprises',
+  objects: 'Objets',
+  properties: 'Propriétés',
+  opportunities: 'Opportunités',
+  tasks: 'Tâches',
+  campaigns: 'Campagnes',
+  workflows: 'Automatisations',
+  social: 'Social Planner',
+  attribution: 'Attribution',
+  'lead-scoring': 'Scoring des leads',
+  webinars: 'Webinaires',
+  funnels: 'Funnels et sites web',
+  forms: 'Formulaires et sondages',
+  courses: 'Formations',
+  community: 'Communauté',
+  invoices: 'Factures et devis',
+  contracts: 'Contrats',
+  products: 'Produits',
+  affiliates: 'Affiliés',
+  calc: 'Calculateur de rentabilité',
+  reviews: 'Avis',
+  accounting: 'Comptabilité',
+  inventory: 'Stock et achats',
+  personal: 'RH',
+  tickets: 'Tickets',
+  'help-center': 'Base de connaissances',
+  surveys: 'Sondages',
+  apps: 'Applications',
+  settings: 'Paramètres',
+  academy: 'Académie',
+};
+
+const TABS_FR: Record<string, string> = {
+  'agency/projects': 'Projets',
+  'agency/contacts': 'Contacts',
+  'agency/deals': 'Opportunités',
+  'agency/tasks': 'Tâches',
+  'agency/docs': 'Documents',
+  'agency/clients': 'Clients',
+  'agency/saas': 'SaaS',
+  'agency/snapshots': 'Snapshots',
+  'agency/domains': 'Domaines',
+  'agency/branding': 'Marque blanche',
+  'agency/integrations': 'Intégrations',
+  'agency/api': 'API et MCP',
+  'agency/audit': 'Journal',
+  'settings/company': 'Entreprise',
+  'settings/messaging': 'E-mail et SMS',
+  'settings/channels': 'Canaux',
+  'settings/telephony': 'Téléphonie',
+  'settings/billing': 'Factures',
+  'settings/stripe': 'Stripe',
+  'settings/reviews': 'Avis',
+  'settings/chat': 'Chat en direct',
+  'settings/ai': 'Assistant IA',
+  'settings/helpdesk': 'Support',
+  'settings/fields': 'Champs et tags',
+  'settings/consent': 'Consentement et mentions légales',
+  'settings/api': 'API et webhooks',
+  'settings/import': 'Import',
+  'settings/team': 'Équipe',
+  'settings/locations': 'Sous-comptes',
+  'settings/account': 'Mon compte',
+  'social/calendar': 'Calendrier',
+  'social/stats': 'Statistiques',
+  'attribution/report': 'Rapport',
+  'reports/templates': 'Modèles',
+  'reports/schedules': 'Envois programmés',
+  'reports/new': 'Créer un rapport',
+  'tickets/uebersicht': "Vue d'ensemble",
+  'tickets/auslastung': 'Charge',
+  'surveys/csat': 'Satisfaction (CSAT)',
+  'surveys/nps': 'Recommandation (NPS)',
+  'properties/company': 'Entreprises',
+  'affiliates/programs': 'Programmes',
+  'community/settings': 'Paramètres',
+  'accounting/receipts': 'Justificatifs',
+  'accounting/entries': 'Écritures',
+  'accounting/bank': 'Banque',
+  'accounting/reports': 'Rapports',
+  'accounting/export': 'Export et clôture',
+  'accounting/settings': 'Paramètres',
+  'inventory/movements': 'Mouvements',
+  'inventory/orders': 'Commandes',
+  'inventory/counts': 'Inventaire',
+  'inventory/valuation': 'Valorisation',
+  'inventory/places': 'Emplacements',
+  'inventory/settings': 'Paramètres',
+  'personal/overview': "Vue d'ensemble",
+  'personal/employees': 'Salariés',
+  'personal/absences': 'Absences',
+  'personal/time': 'Temps de travail',
+  'personal/checklists': 'Checklists',
+  'personal/settings': 'Paramètres',
+  'personal/me': 'Mon espace',
+  'academy/handbuch': 'Manuel',
+  'apps/composio': 'Apps Composio',
+  'apps/events': "Événements d'apps",
+  'apps/ai': 'IA et MCP',
+  'apps/direct': 'Connexions directes',
+};
+
 /** „Einstellungen → Telefonie“ (or „Settings → Telephony“) for `settings/telephony`. */
 export function placeLabel(route: string, lang: HandbookLang = 'de'): string {
-  const [sections, tabs] = lang === 'en' ? [SECTIONS_EN, TABS_EN] : lang === 'es' ? [SECTIONS_ES, TABS_ES] : [SECTIONS, TABS];
+  const [sections, tabs] = lang === 'en' ? [SECTIONS_EN, TABS_EN] : lang === 'es' ? [SECTIONS_ES, TABS_ES] : lang === 'fr' ? [SECTIONS_FR, TABS_FR] : [SECTIONS, TABS];
   const [a, b] = route.split('/');
   const first = sections[a] ?? a;
   const tab = b ? (tabs[`${a}/${b}`] ?? null) : null;
@@ -413,6 +527,21 @@ const WORDS = {
     appendixIntro: 'Además de la guía completa, cada área tiene una guía breve (5–15 pasos). Las encuentras en la Academia o en el **?** arriba a la derecha de cada página.',
     tour: (steps: number, m: number, admin?: boolean) => `${steps} pasos, unos ${m} min.${admin ? ', agencia' : ''}`,
   },
+  fr: {
+    chapter: (n: number, title: string) => `Chapitre ${n} : ${title}`,
+    minutes: (m: number, admin?: boolean) => `environ ${m} minutes${admin ? ', réservé à l\'agence' : ''}`,
+    howTo: '*Comment faire :*',
+    learned: '**Ce que vous avez appris :**',
+    more: 'En savoir plus :',
+    title: (brand: string) => `Manuel : Reprendre l'entreprise avec ${brand}`,
+    intro: (brand: string, chapters: number, hours: number) =>
+      `Ce manuel est la version imprimée du guide complet **« Reprendre l'entreprise »** de l'**Académie** (l'entrée *Académie* du menu de ${brand}). En ${chapters} chapitres, il accompagne la personne qui prend la suite dans tout ce qu'il faut pour diriger l'entreprise : de l'accès sécurisé à la routine quotidienne, jusqu'à l'exploitation du serveur. L'ensemble demande environ ${hours} heures ; chaque chapitre peut se faire séparément et se reprendre plus tard.`,
+    tip: '> Le mieux est de faire les chapitres directement dans l\'application : la visite guidée y met en évidence chaque champ et chaque bouton, l\'explique et attend que vous l\'ayez essayé. Pour vous exercer, l\'Académie peut créer une **entreprise d\'entraînement** avec des clients inventés : rien ne peut y casser et rien n\'est envoyé.',
+    contents: '**Sommaire**',
+    appendix: '## Annexe : toutes les visites guidées par module',
+    appendixIntro: 'En plus du guide complet, chaque section a une courte visite guidée (5 à 15 étapes). Vous les trouverez dans l\'Académie ou avec le **?** en haut à droite de chaque page.',
+    tour: (steps: number, m: number, admin?: boolean) => `${steps} étapes, environ ${m} min${admin ? ', agence' : ''}`,
+  },
 } satisfies Record<HandbookLang, unknown>;
 
 /** Where a chapter's „Mehr dazu“ link points in the English handbook when the English page has other headings. */
@@ -428,7 +557,7 @@ const DOCS_EN: Record<string, string> = {
 function docTarget(docs: NonNullable<Tour['docs']>, lang: HandbookLang): string {
   const anchor = docs.anchor ? `#${docs.anchor}` : '';
   if (lang === 'de') return `${docs.file === 'README' ? '../README.de.md' : `${docs.file}.md`}${anchor}`;
-  // Spanish links to the English pages (the guides in docs/ are English and German)
+  // Spanish and French link to the English pages (the guides in docs/ are English and German)
   const mapped = DOCS_EN[`${docs.file}${anchor}`];
   if (mapped) return mapped;
   // German pages (`growth.de`) have their English twin next to them (`growth.md`).
@@ -452,7 +581,7 @@ export function handbookTexts(): string[] {
 
 /**
  * Every German text a tour shows – title, summary, steps (title, text, what to do, hint when the element is missing, the
- * „Mach's für mich“ label), „Das hast du gelernt“, the docs link and the group names. handbook.en.ts and handbook.es.ts
+ * „Mach's für mich“ label), „Das hast du gelernt“, the docs link and the group names. handbook.en.ts, handbook.es.ts and handbook.fr.ts
  * translate all of them, so a tour plays in the UI language.
  */
 export function tourTexts(): string[] {
@@ -495,7 +624,7 @@ function chapter(t: Tour, brand: string, lang: HandbookLang): string {
   return out.join('\n');
 }
 
-/** German stays as written; English and Spanish come from handbook.en.ts / handbook.es.ts (a text without a line falls back to German). */
+/** German stays as written; English, Spanish and French come from handbook.en.ts / handbook.es.ts / handbook.fr.ts (a text without a line falls back to German). */
 const translator = (lang: HandbookLang) => (s: string) => (lang === 'de' ? s : (DICTS[lang][s] ?? s));
 
 /** A tour text (title, summary, group, step …) in the UI language. */
@@ -536,11 +665,11 @@ export function handbookMarkdown(brand = 'HyperLevel', lang: HandbookLang = 'de'
 }
 
 /** The handbook's files in docs/, written by `npm run docs:gen`. */
-export const HANDBOOK_FILES: Record<HandbookLang, string> = { en: 'docs/handbook.md', de: 'docs/handbook.de.md', es: 'docs/handbook.es.md' };
+export const HANDBOOK_FILES: Record<HandbookLang, string> = { en: 'docs/handbook.md', de: 'docs/handbook.de.md', es: 'docs/handbook.es.md', fr: 'docs/handbook.fr.md' };
 
 /** A file in docs/: the handbook with the language switcher on top (docs/self-hosting.md does the same by hand). */
 export function handbookDoc(lang: HandbookLang, brand = 'HyperLevel'): string {
-  const names: Record<HandbookLang, [string, string]> = { en: ['English', 'handbook.md'], de: ['Deutsch', 'handbook.de.md'], es: ['Español', 'handbook.es.md'] };
-  const switcher = (['en', 'de', 'es'] as const).map((l) => (l === lang ? `**${names[l][0]}**` : `[${names[l][0]}](${names[l][1]})`)).join(' · ');
+  const names: Record<HandbookLang, [string, string]> = { en: ['English', 'handbook.md'], de: ['Deutsch', 'handbook.de.md'], es: ['Español', 'handbook.es.md'], fr: ['Français', 'handbook.fr.md'] };
+  const switcher = (['en', 'de', 'es', 'fr'] as const).map((l) => (l === lang ? `**${names[l][0]}**` : `[${names[l][0]}](${names[l][1]})`)).join(' · ');
   return `${switcher}\n\n${handbookMarkdown(brand, lang)}`;
 }

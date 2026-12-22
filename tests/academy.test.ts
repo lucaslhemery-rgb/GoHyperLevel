@@ -122,31 +122,36 @@ describe('tour definitions', () => {
     }
   });
 
-  it('docs/handbook.de.md, docs/handbook.md and docs/handbook.es.md are the generated handbook (run npm run docs:gen after changing the journey)', () => {
+  it('docs/handbook.de.md, docs/handbook.md, docs/handbook.es.md and docs/handbook.fr.md are the generated handbook (run npm run docs:gen after changing the journey)', () => {
     const de = readFileSync(join(ROOT, HANDBOOK_FILES.de), 'utf8');
     const en = readFileSync(join(ROOT, HANDBOOK_FILES.en), 'utf8');
     const es = readFileSync(join(ROOT, HANDBOOK_FILES.es), 'utf8');
+    const fr = readFileSync(join(ROOT, HANDBOOK_FILES.fr), 'utf8');
     expect(de).toBe(handbookDoc('de'));
     expect(en).toBe(handbookDoc('en'));
     expect(es).toBe(handbookDoc('es'));
+    expect(fr).toBe(handbookDoc('fr'));
     for (const c of JOURNEY) expect(de).toContain(`## Kapitel ${c.chapter}: ${c.title}`);
     // the same chapters in every language
-    const chapters = (md: string) => [...md.matchAll(/^## (?:Kapitel|Chapter|Capítulo) (\d+):/gm)].map((m) => Number(m[1]));
+    const chapters = (md: string) => [...md.matchAll(/^## (?:Kapitel|Chapter|Capítulo|Chapitre) (\d+) ?:/gm)].map((m) => Number(m[1]));
     expect(chapters(en)).toEqual(chapters(de));
     expect(chapters(es)).toEqual(chapters(de));
+    expect(chapters(fr)).toEqual(chapters(de));
     expect(chapters(en)).toEqual(JOURNEY.map((c) => c.chapter));
   });
 
-  it('every text of the tours has its English and Spanish line in web/src/tour/handbook.en.ts / handbook.es.ts', () => {
+  it('every text of the tours has its English, Spanish and French line in web/src/tour/handbook.en.ts / handbook.es.ts / handbook.fr.ts', () => {
     expect(missingTranslations('en'), 'add these to web/src/tour/handbook.en.ts').toEqual([]);
     expect(unusedTranslations('en'), 'remove these from web/src/tour/handbook.en.ts').toEqual([]);
     expect(missingTranslations('es'), 'add these to web/src/tour/handbook.es.ts').toEqual([]);
     expect(unusedTranslations('es'), 'remove these from web/src/tour/handbook.es.ts').toEqual([]);
+    expect(missingTranslations('fr'), 'add these to web/src/tour/handbook.fr.ts').toEqual([]);
+    expect(unusedTranslations('fr'), 'remove these from web/src/tour/handbook.fr.ts').toEqual([]);
   });
 
   it('a tour plays in the UI language: every text translated, a wait for a German message becomes any success message', () => {
     const tour = TOURS.find((x) => x.steps.some((s) => typeof s.wait?.toast === 'string'))!;
-    for (const lang of ['en', 'es'] as const) {
+    for (const lang of ['en', 'es', 'fr'] as const) {
       const local = localTour(tour, lang);
       expect(local.title).not.toBe(tour.title);
       expect(local.steps.map((s) => s.text)).toEqual(tour.steps.map((s) => tourText(s.text, lang)));

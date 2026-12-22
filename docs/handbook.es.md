@@ -1,4 +1,4 @@
-[English](handbook.md) · [Deutsch](handbook.de.md) · **Español**
+[English](handbook.md) · [Deutsch](handbook.de.md) · **Español** · [Français](handbook.fr.md)
 
 # Manual: Hacerse cargo de la empresa con HyperLevel
 

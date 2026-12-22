@@ -152,7 +152,7 @@ export function checkOrphans(root = repoRoot, files = markdownFiles(root)) {
 
 /**
  * Every docs page (except the export-ignored notes) is linked from README.md – the README is the index of the documentation.
- * A German or Spanish version `<page>.de.md` / `<page>.es.md` counts as linked when its English page is (the language switcher
+ * A German, Spanish or French version `<page>.de.md` / `<page>.es.md` / `<page>.fr.md` counts as linked when its English page is (the language switcher
  * on top of it leads there).
  */
 export function checkReadmeIndex(root = repoRoot, files = markdownFiles(root)) {
@@ -165,7 +165,7 @@ export function checkReadmeIndex(root = repoRoot, files = markdownFiles(root)) {
   }
   return files
     .filter((f) => /^docs\/(?:deploy\/)?[^/]+\.md$/.test(f) && !ignored.has(f) && f !== 'docs/deploy/README.md' && !f.startsWith('docs/deploy/'))
-    .filter((f) => !linked.has(f) && !(/\.(de|es)\.md$/.test(f) && linked.has(f.replace(/\.(de|es)\.md$/, '.md'))))
+    .filter((f) => !linked.has(f) && !(/\.(de|es|fr)\.md$/.test(f) && linked.has(f.replace(/\.(de|es|fr)\.md$/, '.md'))))
     .map((f) => ({ file: 'README.md', line: 0, rule: 'docs page is not linked from README.md (add it to the Documentation table)', match: f }));
 }
 

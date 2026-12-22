@@ -57,8 +57,8 @@ function docsDir(): string | undefined {
 
 function docFile(name: string): string | undefined {
   const dir = docsDir();
-  // `<page>.de` / `<page>.es` are the German and Spanish versions next to the English page (docs/self-hosting.de.md)
-  if (!dir || !/^[A-Za-z0-9-]{1,60}(\.de|\.es)?$/.test(name)) return undefined;
+  // `<page>.de` / `<page>.es` / `<page>.fr` are the German, Spanish and French versions next to the English page (docs/self-hosting.de.md)
+  if (!dir || !/^[A-Za-z0-9-]{1,60}(\.de|\.es|\.fr)?$/.test(name)) return undefined;
   // The UI is German: prefer the German README (README.de.md) next to the English one.
   const readme = [resolve(dir, '..', 'README.de.md'), resolve(dir, '..', 'README.md')].find((f) => existsSync(f)) ?? resolve(dir, '..', 'README.md');
   const file = name === 'README' ? readme : join(dir, `${name}.md`);
@@ -317,15 +317,16 @@ export const academyModule: Module = {
     /** Documentation inside the app (linked at the end of every tour). */
     router.get('/api/academy/docs', 'user', (ctx) => {
       const dir = docsDir();
-      // the Spanish twins are not listed: the app opens them in place of the English page (?lang=es below)
-      const names = dir ? ['README', ...readdirSync(dir).filter((f) => f.endsWith('.md') && !f.endsWith('.es.md')).map((f) => f.slice(0, -3))] : [];
+      // the Spanish and French twins are not listed: the app opens them in place of the English page (?lang=es below)
+      const names = dir ? ['README', ...readdirSync(dir).filter((f) => f.endsWith('.md') && !/\.(es|fr)\.md$/.test(f)).map((f) => f.slice(0, -3))] : [];
       return names.filter((n) => user(ctx).role === 'admin' || memberDoc(n)).filter((n) => docFile(n));
     });
     router.get('/api/academy/docs/:name', 'user', (ctx) => {
       const name = ctx.params.name;
       if (user(ctx).role !== 'admin' && !memberDoc(name)) throw new HttpError(403, 'Diese Anleitung ist nur für die Agentur');
-      // In Spanish the Spanish twin of an English page, where there is one (docs/growth.es.md)
-      const twin = ctx.query.get('lang') === 'es' && !/\.(de|es)$/.test(name) ? docFile(`${name}.es`) : undefined;
+      // In Spanish or French that twin of an English page, where there is one (docs/growth.es.md)
+      const lang = ctx.query.get('lang');
+      const twin = (lang === 'es' || lang === 'fr') && !/\.(de|es|fr)$/.test(name) ? docFile(`${name}.${lang}`) : undefined;
       const file = twin ?? docFile(name);
       if (!file) throw notFound('Anleitung nicht gefunden');
       const markdown = readFileSync(file, 'utf8');

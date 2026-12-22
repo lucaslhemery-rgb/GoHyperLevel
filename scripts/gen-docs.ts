@@ -107,7 +107,7 @@ export async function loadCatalog(): Promise<Catalog> {
   }
 }
 
-type HandbookLang = 'de' | 'en' | 'es';
+type HandbookLang = 'de' | 'en' | 'es' | 'fr';
 
 /** The handbook files in every language: [path, text]. */
 async function handbooks(): Promise<[string, string][]> {
@@ -116,7 +116,7 @@ async function handbooks(): Promise<[string, string][]> {
     HANDBOOK_FILES: Record<HandbookLang, string>;
     handbookDoc: (lang: HandbookLang, brand?: string) => string;
   };
-  return (['en', 'de', 'es'] as const).map((lang) => [join(root, mod.HANDBOOK_FILES[lang]), mod.handbookDoc(lang, 'HyperLevel')]);
+  return (['en', 'de', 'es', 'fr'] as const).map((lang) => [join(root, mod.HANDBOOK_FILES[lang]), mod.handbookDoc(lang, 'HyperLevel')]);
 }
 
 async function main() {
