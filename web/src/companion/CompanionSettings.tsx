@@ -30,7 +30,7 @@ interface Defaults {
   name: string;
   avatar: string;
   agency: { name: string; avatar: string };
-  builtin: { de: string; en: string; es?: string };
+  builtin: { de: string; en: string; es?: string; fr?: string };
   may_edit: boolean;
   may_edit_agency: boolean;
 }
@@ -52,7 +52,7 @@ function AccountDefaults() {
       .catch(() => setD(null));
   }, []);
   if (!d || (!d.may_edit && !d.may_edit_agency)) return null;
-  const builtin = locale === 'en' ? d.builtin.en : locale === 'es' ? (d.builtin.es ?? d.builtin.de) : d.builtin.de;
+  const builtin = locale === 'en' ? d.builtin.en : locale === 'es' ? (d.builtin.es ?? d.builtin.de) : locale === 'fr' ? (d.builtin.fr ?? d.builtin.de) : d.builtin.de;
   const saveLoc = async (patch: { name?: string; avatar?: string }) => {
     const r = await act(() => api.put<Defaults>('/api/companion/defaults', patch));
     if (r) (setD(r), void loadCompanion(true));
@@ -95,7 +95,7 @@ const browserTz = () => {
 export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClose: () => void; initialTab?: 'companion' | 'voice' | 'checkins' | 'proactive' }) {
   const t = useT('companion');
   const locale = useLocale();
-  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const lang: 'de' | 'en' | 'es' | 'fr' = locale === 'en' || locale === 'es' || locale === 'fr' ? locale : 'de';
   const c = useCompanion();
   const bus = useBus();
   const p = c.prefs;
@@ -213,7 +213,7 @@ export function CompanionSettings({ onClose, initialTab = 'companion' }: { onClo
     }
     setHearing(true);
     const plan = speechPlan(p, info ?? (await loadVoiceInfo()), lang);
-    await readAloud(lang === 'en' ? `Good day. I am ${c.name}. How can I help?` : lang === 'es' ? `Hola, soy ${c.name}. ¿En qué puedo ayudarte?` : `Guten Tag, ich bin ${c.name}. Wie kann ich helfen?`, { ...plan, lang }); // i18n-ignore (spoken sample, chosen by language)
+    await readAloud(lang === 'en' ? `Good day. I am ${c.name}. How can I help?` : lang === 'es' ? `Hola, soy ${c.name}. ¿En qué puedo ayudarte?` : lang === 'fr' ? `Bonjour, je suis ${c.name}. Comment puis-je vous aider ?` : `Guten Tag, ich bin ${c.name}. Wie kann ich helfen?`, { ...plan, lang }); // i18n-ignore (spoken sample, chosen by language)
     setHearing(false);
   };
   const serverChosen = p.tts_provider !== BROWSER_TTS && p.tts_provider !== ACCOUNT_TTS;

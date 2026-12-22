@@ -7,6 +7,7 @@ import { formatKpi } from '../server/services/calc-summary.js';
 import { PRESETS, presetInput } from '../server/services/calc-presets.js';
 import EN_WEB from '../web/src/i18n/en/calc';
 import ES_WEB from '../web/src/i18n/es/calc';
+import FR_WEB from '../web/src/i18n/fr/calc';
 import { startTestApp } from './helpers.js';
 
 /**
@@ -256,7 +257,7 @@ describe('dictionary', () => {
       i.pricing.addons.forEach((a) => texts.add(a.name));
       i.costs.variable.payment.methods.forEach((m) => texts.add(m.label));
     }
-    for (const lang of ['en', 'es'] as const) {
+    for (const lang of ['en', 'es', 'fr'] as const) {
       const tr = makeTranslator({ ...CALC_PRESET_TEXTS[lang] });
       const missing = [...texts].filter((s) => tr(s) === s && !SAME.has(s));
       expect(missing).toEqual([]);
@@ -265,7 +266,7 @@ describe('dictionary', () => {
   });
 
   it('agrees with the web catalogs where both name the same text', () => {
-    for (const [lang, web] of [['en', EN_WEB], ['es', ES_WEB]] as const) {
+    for (const [lang, web] of [['en', EN_WEB], ['es', ES_WEB], ['fr', FR_WEB]] as const) {
       const differ = Object.entries(CALC_TEXTS[lang]).filter(([k, v]) => k in web && (web as Record<string, string>)[k] !== v);
       expect(differ).toEqual([]);
     }

@@ -56,7 +56,7 @@ export function CompanionLayer() {
   const t = useT('companion');
   const locale = useLocale();
   /** the language the companion speaks and listens in */
-  const spokenLang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const spokenLang: 'de' | 'en' | 'es' | 'fr' = locale === 'en' || locale === 'es' || locale === 'fr' ? locale : 'de';
   const route = useRoute();
   const inFocus = route[0] === 'focus';
   const c = useCompanion();
@@ -76,7 +76,7 @@ export function CompanionLayer() {
   useEffect(() => {
     if (!c.loaded || !wakeWanted) return;
     const l = new WakeListener({
-      lang: () => (live.current.lang === 'en' ? 'en-GB' : live.current.lang === 'es' ? 'es-ES' : 'de-DE'),
+      lang: () => (live.current.lang === 'en' ? 'en-GB' : live.current.lang === 'es' ? 'es-ES' : live.current.lang === 'fr' ? 'fr-FR' : 'de-DE'),
       phrase: () => live.current.phrase,
       onWake: () => {
         interruptSpeaking();

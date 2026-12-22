@@ -390,7 +390,7 @@ before the switch still completes (webhook or `/start/done`). The agency's SaaS 
 `POST /api/saas/locations/:id/checkout`, the MCP tool on top) answer **409** when they would put a cloud plan on a sub-account
 that is not already a cloud customer.
 
-**What the pages show.** `/start` is the waitlist page (German; English with `?lang=en` or an English browser, Spanish with `?lang=es` or a Spanish browser). `/cloud`
+**What the pages show.** `/start` is the waitlist page (German; English with `?lang=en` or an English browser, Spanish with `?lang=es` or a Spanish browser, French with `?lang=fr` or a French browser). `/cloud`
 keeps the plans and prices but marks them *Bald verfügbar* and *voraussichtlich*, every button reads *Auf die Warteliste*
 (with the plan preselected), and trial, card and payment wording, the "Beliebt" tag and the payment FAQ are gone. The landing
 page leads with *Kostenlos selbst hosten* ([landing.md](landing.md#cloud-waitlist-mode)). `GET /api/version` says
@@ -422,7 +422,7 @@ follows. Routes (admin): `GET /api/cloud/waitlist/announce` → `{pending, notif
 `POST /api/cloud/waitlist/announce/test` `{lang?, to?}`, `POST /api/cloud/waitlist/announce` `{confirm: <pending>}` →
 `{sent, failed[], pending, notified}`; public: `GET|POST /cloud/waitlist/remove/:id/:sig`.
 
-**Languages.** `/cloud` and `/start` speak German or English (`?lang=`, else the browser's language; Spanish gets English there). The
+**Languages.** `/cloud` and `/start` speak German or English (`?lang=`, else the browser's language; Spanish and French get English there). The
 sign-up keeps its language (`cloud_signups.lang`, then `cloud_tenants.lang`): pages of the flow, Stripe Checkout and every system mail
 follow it. The legal documents stay German; the English form says the German version is binding.
 

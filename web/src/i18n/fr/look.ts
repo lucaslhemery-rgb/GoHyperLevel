@@ -1,0 +1,97 @@
+import type { Catalog } from '../registry';
+
+/** French – Settings → Appearance → Style & windows (theme/LookStyle.tsx, the labels and presets of theme/look.ts). */
+export default {
+  // the section
+  Voreinstellungen: 'Préréglages',
+  'Eigene Mischung – wähle oben eine Voreinstellung oder stimme unten fein ab.': 'Votre propre mélange : choisissez un préréglage ci-dessus ou affinez ci-dessous.',
+  Feineinstellung: 'Réglage fin',
+  Fensterstil: 'Style de fenêtre',
+  Ecken: 'Angles',
+  Schatten: 'Ombre',
+  Rahmen: 'Bordure',
+  Schriftart: 'Police',
+  'Schriften, die dein Gerät schon hat – nichts wird nachgeladen. Fehlt eine, springt die nächste ähnliche ein.': "Des polices déjà présentes sur votre appareil : rien n'est téléchargé. S'il en manque une, la plus proche prend le relais.",
+  Seitenleiste: 'Barre latérale',
+  'Stil der Seitenleiste': 'Style de la barre latérale',
+  Kopfzeile: 'Barre supérieure',
+  Hintergrund: 'Arrière-plan',
+  'Hinter den Seiten – am schönsten mit „Glas“ oder einer schwebenden Seitenleiste.': 'Derrière les pages : idéal avec « Verre » ou une barre latérale flottante.',
+  'Stil zurücksetzen': 'Réinitialiser le style',
+  'Farben, Dichte und Schriftgröße bleiben, wie sie sind.': 'Les couleurs, la densité et la taille de police restent inchangées.',
+
+  // window styles
+  Standard: 'Standard',
+  'Feiner Rahmen, klare Flächen – so kennst du HyperLevel.': 'Bordure fine, surfaces nettes : HyperLevel tel que vous le connaissez.',
+  Flach: 'Plat',
+  'Ohne Rahmen und Schatten, nur ruhige Flächen.': 'Sans bordures ni ombres, seulement des surfaces calmes.',
+  Klassisch: 'Classique',
+  'Rahmen mit leichtem Schatten, wie ein Desktop-Programm.': 'Bordures avec une ombre légère, comme un logiciel de bureau.',
+  Weich: 'Doux',
+  'Große Rundungen und weiche, schwebende Schatten.': 'Grands arrondis et ombres douces, flottantes.',
+  Glas: 'Verre',
+  'Halbtransparente Karten, die den Hintergrund durchscheinen lassen.': "Cartes translucides qui laissent transparaître l'arrière-plan.",
+  Kantig: 'Anguleux',
+  'Eckig, kräftige Rahmen und harte Schatten.': 'Carré, bordures marquées et ombres franches.',
+
+  // corners, shadow, border
+  'Wie der Stil': 'Comme le style',
+  Eckig: 'Anguleux',
+  Leicht: 'Léger',
+  Mittel: 'Moyen',
+  Rund: 'Arrondi',
+  'Sehr rund': 'Très arrondi',
+  Keine: 'Aucune',
+  Zart: 'Fin',
+  Kräftig: 'Marquée',
+  'Mit Rahmen': 'Avec bordure',
+  'Ohne Rahmen': 'Sans bordure',
+
+  // typefaces
+  System: 'Système',
+  Modern: 'Moderne',
+  Humanistisch: 'Humaniste',
+  Geometrisch: 'Géométrique',
+  'Rund & freundlich': 'Ronde et conviviale',
+  Serif: 'Serif',
+  Monospace: 'Monospace',
+
+  // sidebar and top bar
+  Fest: 'Pleine',
+  'Durchgehende Leiste in der Farbe des Themes.': 'Une barre continue de la couleur du thème.',
+  Schwebend: 'Flottante',
+  'Abgesetzt mit Rundung und Schatten.': 'Détachée, avec arrondis et ombre.',
+  Nahtlos: 'Intégrée',
+  'In der Farbe der Seite, nur durch eine Linie getrennt.': 'De la couleur de la page, séparée par un simple trait.',
+  'Kopfzeile als eigene Fläche mit Linie.': "L'en-tête comme surface à part, avec un trait.",
+  Offen: 'En attente',
+  'In der Farbe der Seite, ohne Linie.': 'De la couleur de la page, sans trait.',
+  Milchglas: 'Verre dépoli',
+  'Halbtransparent – der Inhalt scheint beim Scrollen durch.': 'Translucide : le contenu transparaît au défilement.',
+  'Als abgerundete Leiste über der Seite.': 'Barre arrondie flottant au-dessus de la page.',
+
+  // backgrounds
+  Einfarbig: 'Uni',
+  Verlauf: 'Dégradé',
+  Polarlicht: 'Aurore boréale',
+  Punkte: 'Points',
+  Raster: 'Grille',
+  'Eigenes Bild': 'Image personnelle',
+  'Eigenes Bild hochladen': 'Importer votre propre image',
+  'Anderes Bild hochladen': 'Envoyer une autre image',
+  'Wird hochgeladen …': 'Import en cours…',
+  'Bild entfernen': "Retirer l'image",
+  'Das Foto wird so abgeschwächt, dass Schrift darauf immer lesbar bleibt.': 'La photo est atténuée pour que le texte posé dessus reste toujours lisible.',
+  'Dieses Bild kann der Browser nicht lesen – bitte JPG, PNG oder WebP.': 'Le navigateur ne peut pas lire cette image : utilisez un fichier JPG, PNG ou WebP.',
+
+  // presets
+  'Das gewohnte HyperLevel: Rahmen, klare Flächen, Systemschrift.': 'Le HyperLevel habituel : bordures, surfaces nettes, police système.',
+  Minimal: 'Minimaliste',
+  'Flach und nahtlos – nichts lenkt vom Inhalt ab.': 'Plat et sans coupure : rien ne détourne du contenu.',
+  'Rahmen und zarte Schatten wie ein Desktop-Programm.': 'Bordures et ombres fines, comme un logiciel de bureau.',
+  'Große Rundungen, schwebende Leisten, sanfter Verlauf.': 'Grands arrondis, barres flottantes, dégradé doux.',
+  'Halbtransparente Fenster über Polarlicht, Kopfzeile aus Milchglas.': 'Fenêtres translucides sur aurore boréale, en-tête en verre dépoli.',
+  Redaktion: 'Éditorial',
+  'Serifenschrift auf Punkteraster – ruhig wie ein Magazin.': 'Police à empattements sur trame de points : calme comme un magazine.',
+  'Eckige Fenster, kräftige Rahmen, harte Schatten auf Raster.': 'Fenêtres carrées, bordures marquées, ombres franches sur quadrillage.',
+} satisfies Catalog;

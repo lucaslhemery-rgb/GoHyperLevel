@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import type { Tour } from './types';
 
 /**
- * The tours in the UI language. The tour texts are German; handbook.en.ts and handbook.es.ts translate every one of them
+ * The tours in the UI language. The tour texts are German; handbook.en.ts, handbook.es.ts and handbook.fr.ts translate every one of them
  * (keyed by the German text, like the app's catalogs). The tour card and the „?“ help load only the dictionary of the
  * language that is on – each is several hundred kB – and show German until it has arrived.
  */
@@ -10,11 +10,12 @@ import type { Tour } from './types';
 type Dict = Record<string, string>;
 export type Translate = (s: string) => string;
 
-const LOADERS: Record<'en' | 'es', () => Promise<Dict>> = {
+const LOADERS: Record<'en' | 'es' | 'fr', () => Promise<Dict>> = {
   en: () => import('./handbook.en').then((m) => m.HANDBOOK_EN),
   es: () => import('./handbook.es').then((m) => m.HANDBOOK_ES),
+  fr: () => import('./handbook.fr').then((m) => m.HANDBOOK_FR),
 };
-const dicts: Partial<Record<'en' | 'es', Dict>> = {};
+const dicts: Partial<Record<'en' | 'es' | 'fr', Dict>> = {};
 const fns = new WeakMap<Dict, Translate>();
 const german: Translate = (s) => s;
 
@@ -29,7 +30,7 @@ const translateWith = (d: Dict): Translate => {
 
 /** The translator for the UI language; `null` while its dictionary is still loading. Stable per language. */
 export function useTourTranslator(locale: string): Translate | null {
-  const lang = locale === 'en' || locale === 'es' ? locale : null;
+  const lang = locale === 'en' || locale === 'es' || locale === 'fr' ? locale : null;
   const [, setLoaded] = useState(0);
   useEffect(() => {
     if (!lang || dicts[lang]) return;

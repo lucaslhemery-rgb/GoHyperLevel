@@ -94,7 +94,7 @@ type Mode = 'idle' | 'tiles' | 'agent' | 'briefing';
 export function FocusPage() {
   const t = useT('focus');
   const locale = useLocale();
-  const lang: 'de' | 'en' | 'es' = locale === 'en' || locale === 'es' ? locale : 'de';
+  const lang: 'de' | 'en' | 'es' | 'fr' = locale === 'en' || locale === 'es' || locale === 'fr' ? locale : 'de';
   const session = useSession();
   const loc = session.locationId;
   const c = useCompanion();

@@ -411,6 +411,7 @@ export default {
   'Einwilligung': 'Consentimiento',
   'Englisch': 'Inglés',
   'Spanisch': 'Español',
+  'Französisch': 'Francés',
   'Deutsch': 'Alemán',
   'Noch niemand auf der Warteliste.': 'Todavía no hay nadie en la lista de espera.',
   'Auskunft und Löschung (DSGVO): Einträge einzeln löschen; der Export und jede Löschung stehen im Protokoll. Die eingebaute Liste sammelt ohne Double-Opt-in und sendet nie selbst – die Nachricht zum Start verschickst du einmal selbst, ohne weitere Werbung.': 'Acceso y eliminación (RGPD): elimina las entradas una a una; la exportación y cada eliminación quedan en el registro. La lista integrada recopila sin doble opt-in y nunca envía nada por sí misma – el mensaje de lanzamiento lo envías tú una sola vez, sin más publicidad.',

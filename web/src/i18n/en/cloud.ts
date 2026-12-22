@@ -411,6 +411,7 @@ export default {
   'Einwilligung': 'Consent',
   'Englisch': 'English',
   'Spanisch': 'Spanish',
+  'Französisch': 'French',
   'Deutsch': 'German',
   'Noch niemand auf der Warteliste.': 'Nobody on the waitlist yet.',
   'Auskunft und Löschung (DSGVO): Einträge einzeln löschen; der Export und jede Löschung stehen im Protokoll. Die eingebaute Liste sammelt ohne Double-Opt-in und sendet nie selbst – die Nachricht zum Start verschickst du einmal selbst, ohne weitere Werbung.': 'Access and deletion (GDPR): delete entries individually; the export and every deletion appear in the log. The built-in list collects without double opt-in and never sends anything itself – you send the launch message yourself once, with no further marketing.',

@@ -13,6 +13,8 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 - **Small helpers that only read German:** `/aufgabe` in the team chat also takes *demain* and *tomorrow*, a flowchart on the canvas may say
   *Attendre 2 jours* and *Oui* / *Non*, and a form field called *Objet* or *Asunto* becomes the subject of the ticket.
 - **French tours and handbook:** the guided tours, the complete guide and the handbook ([docs/handbook.fr.md](docs/handbook.fr.md)).
+- **French interface:** *Français* is the fourth language of the app – choose it on the login card or under *Settings → My account*, or let
+  the browser decide. Texts address people as "vous".
 
 ### Fixed
 - **Labels that were never translated:** some 250 labels that are the same in German and English (*Status*, *Team*, *Name*, *E-Mail* …) and a

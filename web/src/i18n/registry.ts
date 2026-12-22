@@ -24,6 +24,7 @@ export const LOCALES = {
   de: { name: 'Deutsch', intl: 'de-DE' },
   en: { name: 'English', intl: 'en-GB' },
   es: { name: 'Español', intl: 'es-ES' },
+  fr: { name: 'Français', intl: 'fr-FR' },
 } as const;
 export type Locale = keyof typeof LOCALES;
 export const SOURCE_LOCALE = 'de' satisfies Locale;
@@ -176,7 +177,7 @@ export const NAMESPACES = {
   academy: { complete: true, files: ['pages/Academy.tsx', 'tour/docs.tsx', 'tour/catalog.ts#badges'] },
   // the assistant's panel (Strg/⌘+J): chat, history, tool cards, confirmations, voice (its top-bar button is in `shell`)
   agent: { complete: true, files: ['agent/Panel.tsx#MODE_LABEL,StatusIcon,SOURCE_LABEL,STATUS_TEXT,ToolCardView,ARG_LABELS,argValue,friendlyError,ConfirmCard,AgentPanel,TypingDots'] },
-  // the rest of the app (wave 3): every page that was German only – English and Spanish
+  // the rest of the app (wave 3): every page that was German only – English, Spanish and French
   accounting: { complete: true, files: ['pages/AccountingMore.tsx', 'pages/Accounting.tsx', 'pages/InvoiceLegal.tsx#toCents,fromCents,loc,ymd,STATE_LABEL,TYPE_LABEL,useInvoiceSettings,LockBar,FinaliseModal,StornoModal,CreditNoteModal,PaymentModal,PaymentsBox,LegalFields,DocsBox,AuditBox,ACTIONS,numberLabel', 'pages/AccountingBankSync.tsx', 'pages/InvoiceSettings.tsx', 'pages/boCommon.tsx'] },
   admin: { complete: true, files: ['pages/LoginSettings.tsx', 'pages/TeamInboxSettings.tsx', 'theme/BrandingLook.tsx', 'theme/Appearance.tsx', 'pages/SystemHealth.tsx', 'theme/themes.ts', 'pages/OAuthConnect.tsx#LABEL,CAL_LABEL,useOAuthReturn,startOAuth,OAuthApps', 'pages/Trash.tsx', 'areas/settings-nav.ts', 'pages/OAuthConsent.tsx', 'pages/MobileApp.tsx#mb,ApkUpload', 'theme/Profiles.tsx', 'theme/depts.ts'] },
   ads: { complete: true, files: ['pages/AdsWizard.tsx', 'pages/AdsAudiences.tsx', 'pages/AdsConnect.tsx', 'pages/AdsManager.tsx', 'pages/Ads.tsx', 'pages/AdsRules.tsx', 'pages/AdsConversions.tsx', 'pages/AdsKit.tsx'] },

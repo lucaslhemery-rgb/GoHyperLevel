@@ -41,7 +41,7 @@ interface Announce {
   blocked: 'waitlist' | 'signup_closed' | 'no_mail' | null;
   blocked_text: string;
   mail_ready: boolean;
-  preview: Record<'de' | 'en' | 'es', { subject: string; text: string }>;
+  preview: Record<'de' | 'en' | 'es' | 'fr', { subject: string; text: string }>;
 }
 
 const PLAN: Record<string, string> = { solo: 'Cloud Solo', team: 'Cloud Team & Company', agency: 'Cloud Agentur' };
@@ -57,7 +57,7 @@ const REASON: Record<string, string> = {
 function LaunchNotice({ onSent }: { onSent: () => void }) {
   const t = useT('cloud');
   const a = useLoad(() => api.get<Announce>('/api/cloud/waitlist/announce'), []);
-  const [lang, setLang] = useState<'de' | 'en' | 'es'>('de');
+  const [lang, setLang] = useState<'de' | 'en' | 'es' | 'fr'>('de');
   const [busy, setBusy] = useState(false);
   const x = a.data;
   if (!x) return null;
@@ -97,9 +97,9 @@ function LaunchNotice({ onSent }: { onSent: () => void }) {
       )}
       <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap', alignItems: 'center', margin: '8px 0' }}>
         <span className="muted small">{t('Vorschau')}:</span>
-        {(['de', 'en', 'es'] as const).map((l) => (
+        {(['de', 'en', 'es', 'fr'] as const).map((l) => (
           <button key={l} className={`btn small ${l === lang ? '' : 'secondary'}`} aria-pressed={l === lang} onClick={() => setLang(l)}>
-            {l === 'de' ? t('Deutsch') : l === 'en' ? t('Englisch') : t('Spanisch')}
+            {l === 'de' ? t('Deutsch') : l === 'en' ? t('Englisch') : l === 'es' ? t('Spanisch') : t('Französisch')}
           </button>
         ))}
       </div>
@@ -191,7 +191,7 @@ export function CloudWaitlist() {
                       {it.name && <div className="muted small">{it.name}</div>}
                     </td>
                     <td>{PLAN[it.plan] ? t(PLAN[it.plan]) : '–'}</td>
-                    <td>{it.lang === 'en' ? t('Englisch') : it.lang === 'es' ? t('Spanisch') : t('Deutsch')}</td>
+                    <td>{it.lang === 'en' ? t('Englisch') : it.lang === 'es' ? t('Spanisch') : it.lang === 'fr' ? t('Französisch') : t('Deutsch')}</td>
                     <td className="nowrap" title={it.consent_text}>
                       {dt(it.consent_at)}
                     </td>
