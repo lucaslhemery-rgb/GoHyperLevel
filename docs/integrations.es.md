@@ -1,4 +1,4 @@
-[English](integrations.md) · [Deutsch](integrations.de.md) · **Español**
+[English](integrations.md) · [Deutsch](integrations.de.md) · **Español** · [Français](integrations.fr.md)
 
 <a id="integrations-zapier-make-n8n-rest-hooks-inbound-webhooks-hubspot-migration-lexware-officesevdesk"></a>
 # Integraciones: Zapier, Make, n8n, REST hooks, webhooks entrantes, migración desde HubSpot, Lexware Office/sevDesk

@@ -15,6 +15,7 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 - **French tours and handbook:** the guided tours, the complete guide and the handbook ([docs/handbook.fr.md](docs/handbook.fr.md)).
 - **French interface:** *Français* is the fourth language of the app – choose it on the login card or under *Settings → My account*, or let
   the browser decide. Texts address people as "vous".
+- **French user guides:** the 20 guides the app opens have a French page, too.
 
 ### Fixed
 - **Labels that were never translated:** some 250 labels that are the same in German and English (*Status*, *Team*, *Name*, *E-Mail* …) and a

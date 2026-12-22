@@ -1,4 +1,4 @@
-[English](genmedia.md) · **Español**
+[English](genmedia.md) · **Español** · [Français](genmedia.fr.md)
 
 <a id="ai-media-generation-ki-studio"></a>
 # Generación de medios con IA (Estudio de IA)

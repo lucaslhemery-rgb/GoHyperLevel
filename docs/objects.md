@@ -1,4 +1,4 @@
-**English** · [Deutsch](objects.de.md) · [Español](objects.es.md)
+**English** · [Deutsch](objects.de.md) · [Español](objects.es.md) · [Français](objects.fr.md)
 
 # Companies, custom objects, associations & lead scoring
 

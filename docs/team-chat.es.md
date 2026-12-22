@@ -1,4 +1,4 @@
-[English](team-chat.md) · **Español**
+[English](team-chat.md) · **Español** · [Français](team-chat.fr.md)
 
 <a id="team-chat--talk-to-your-team-inside-hyperlevel"></a>
 # Chat del equipo: habla con tu equipo dentro de HyperLevel

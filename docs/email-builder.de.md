@@ -1,4 +1,4 @@
-[English](email-builder.md) · **Deutsch** · [Español](email-builder.es.md)
+[English](email-builder.md) · **Deutsch** · [Español](email-builder.es.md) · [Français](email-builder.fr.md)
 
 # E-Mail-Designer (Drag & Drop)
 

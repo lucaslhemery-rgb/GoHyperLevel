@@ -1,4 +1,4 @@
-**English** · [Español](werkstatt.es.md)
+**English** · [Español](werkstatt.es.md) · [Français](werkstatt.fr.md)
 
 # Werkstatt, plugins and Marktplatz
 

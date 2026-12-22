@@ -1,4 +1,4 @@
-[English](growth.md) · [Deutsch](growth.de.md) · **Español**
+[English](growth.md) · [Deutsch](growth.de.md) · **Español** · [Français](growth.fr.md)
 
 <a id="growth-attribution-affiliates--ad-reports"></a>
 # Growth: atribución, afiliados e informes de anuncios

@@ -1,4 +1,4 @@
-[English](ai-assistant.md) · **Deutsch** · [Español](ai-assistant.es.md)
+[English](ai-assistant.md) · **Deutsch** · [Español](ai-assistant.es.md) · [Français](ai-assistant.fr.md)
 
 # KI-Assistent (Conversation AI)
 

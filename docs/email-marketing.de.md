@@ -1,4 +1,4 @@
-[English](email-marketing.md) · **Deutsch** · [Español](email-marketing.es.md)
+[English](email-marketing.md) · **Deutsch** · [Español](email-marketing.es.md) · [Français](email-marketing.fr.md)
 
 # E-Mail-Marketing: Tests, Segmente, Vorlagen und Zustellbarkeit
 

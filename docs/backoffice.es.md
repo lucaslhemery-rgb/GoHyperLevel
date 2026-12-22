@@ -1,4 +1,4 @@
-[English](backoffice.md) · **Español**
+[English](backoffice.md) · **Español** · [Français](backoffice.fr.md)
 
 <a id="back-office-bookkeeping-light-stock-and-hr"></a>
 # Back office: contabilidad (ligera), inventario y RR. HH.

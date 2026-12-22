@@ -1,4 +1,4 @@
-**English** · [Español](mailbox-sync.es.md)
+**English** · [Español](mailbox-sync.es.md) · [Français](mailbox-sync.fr.md)
 
 # Mailbox sync: Gmail and Outlook / Microsoft 365
 

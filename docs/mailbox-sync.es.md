@@ -1,4 +1,4 @@
-[English](mailbox-sync.md) · **Español**
+[English](mailbox-sync.md) · **Español** · [Français](mailbox-sync.fr.md)
 
 <a id="mailbox-sync-gmail-and-outlook--microsoft-365"></a>
 # Sincronización de buzón: Gmail y Outlook / Microsoft 365

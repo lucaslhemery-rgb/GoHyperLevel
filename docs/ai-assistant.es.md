@@ -1,4 +1,4 @@
-[English](ai-assistant.md) · [Deutsch](ai-assistant.de.md) · **Español**
+[English](ai-assistant.md) · [Deutsch](ai-assistant.de.md) · **Español** · [Français](ai-assistant.fr.md)
 
 <a id="ai-assistant-conversation-ai"></a>
 # Asistente de IA (Conversation AI)

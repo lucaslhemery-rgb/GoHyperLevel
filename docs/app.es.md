@@ -1,4 +1,4 @@
-[English](app.md) · [Deutsch](app.de.md) · **Español**
+[English](app.md) · [Deutsch](app.de.md) · **Español** · [Français](app.fr.md)
 
 <a id="installing-the-app--push-notifications"></a>
 # Instalar la app y notificaciones push

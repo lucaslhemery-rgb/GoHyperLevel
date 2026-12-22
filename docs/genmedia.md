@@ -1,4 +1,4 @@
-**English** · [Español](genmedia.es.md)
+**English** · [Español](genmedia.es.md) · [Français](genmedia.fr.md)
 
 # AI media generation (KI-Studio)
 

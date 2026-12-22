@@ -1,4 +1,4 @@
-**English** · [Español](ios-web-app.es.md)
+**English** · [Español](ios-web-app.es.md) · [Français](ios-web-app.fr.md)
 
 # iPhone, iPad and foldables: the installable web app
 

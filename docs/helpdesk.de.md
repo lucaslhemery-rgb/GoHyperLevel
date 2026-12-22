@@ -1,4 +1,4 @@
-[English](helpdesk.md) · **Deutsch** · [Español](helpdesk.es.md)
+[English](helpdesk.md) · **Deutsch** · [Español](helpdesk.es.md) · [Français](helpdesk.fr.md)
 
 # Service: Tickets, SLAs, Wissensdatenbank, Umfragen & Health-Score
 

@@ -1,4 +1,4 @@
-[English](stripe.md) · **Deutsch** · [Español](stripe.es.md)
+[English](stripe.md) · **Deutsch** · [Español](stripe.es.md) · [Français](stripe.fr.md)
 
 # Stripe-Zahlungen
 

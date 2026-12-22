@@ -1,4 +1,4 @@
-[English](academy.md) · **Deutsch** · [Español](academy.es.md)
+[English](academy.md) · **Deutsch** · [Español](academy.es.md) · [Français](academy.fr.md)
 
 # Akademie – geführte Touren
 

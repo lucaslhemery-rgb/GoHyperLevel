@@ -1,4 +1,4 @@
-**English** · [Español](backoffice.es.md)
+**English** · [Español](backoffice.es.md) · [Français](backoffice.fr.md)
 
 # Back-Office: bookkeeping (light), stock and HR
 

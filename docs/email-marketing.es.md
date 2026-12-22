@@ -1,4 +1,4 @@
-[English](email-marketing.md) · [Deutsch](email-marketing.de.md) · **Español**
+[English](email-marketing.md) · [Deutsch](email-marketing.de.md) · **Español** · [Français](email-marketing.fr.md)
 
 <a id="e-mail-marketing-tests-segments-templates-and-deliverability"></a>
 # Marketing por correo: pruebas, segmentos, plantillas y entregabilidad
