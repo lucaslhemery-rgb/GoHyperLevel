@@ -71,7 +71,7 @@ export const formTokenOk = (app: App, tok: string, minMs: number = app.services.
     minMs,
   );
 
-/** The visitor's language for the waitlist page: ?lang=, else the browser's first choice (German unless it is English or Spanish). */
+/** The visitor's language for the waitlist page: ?lang=, else the browser's first choice (German unless it is English, Spanish or French). */
 export const langOf = (ctx: Ctx): WlLang => {
   const q = ctx.query.get('lang');
   if (isWlLang(q)) return q;

@@ -817,6 +817,9 @@ describe('team chat: slash commands /aufgabe and /kontakt', () => {
     expect(parseTaskArgs('Messe 05.12.2026 planen', o)).toMatchObject({ title: 'Messe planen', due: '2026-12-05' });
     expect(parseTaskArgs('Test 2026-12-24', o).due).toBe('2026-12-24');
     expect(parseTaskArgs('Kein Datum hier', o).due).toBeNull();
+    expect(parseTaskArgs('Envoyer le devis demain', o)).toMatchObject({ title: 'Envoyer le devis', due: '2026-10-08' });
+    expect(parseTaskArgs('Envoyer le devis après-demain', o).due).toBe('2026-10-09');
+    expect(parseTaskArgs('Send the quote tomorrow', o).due).toBe('2026-10-08');
     expect(parseTaskArgs('Morgenroutine planen', o).due).toBeNull(); // "Morgen" inside a word is not a date
     expect(parseTaskArgs('  ', o).title).toBe('');
   });

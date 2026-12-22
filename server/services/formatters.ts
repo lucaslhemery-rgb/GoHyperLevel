@@ -539,6 +539,9 @@ const DAYS_EN = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday
 // Spanish month and weekday names are written in lower case
 const MONTHS_ES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
 const DAYS_ES = ['domingo', 'lunes', 'martes', 'miércoles', 'jueves', 'viernes', 'sábado'];
+// French too
+const MONTHS_FR = ['janvier', 'février', 'mars', 'avril', 'mai', 'juin', 'juillet', 'août', 'septembre', 'octobre', 'novembre', 'décembre'];
+const DAYS_FR = ['dimanche', 'lundi', 'mardi', 'mercredi', 'jeudi', 'vendredi', 'samedi'];
 
 /** ISO weekday 1 (Mon) … 7 (Sun). */
 export const isoWeekday = (ymd: string) => ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(weekdayKey(ymd)) || 7;
@@ -546,18 +549,18 @@ export const isoWeekday = (ymd: string) => ['sun', 'mon', 'tue', 'wed', 'thu', '
 /**
  * Formats an instant in a zone. Patterns: YYYY YY MM M DD D HH H mm ss, MMMM (month name), MMM, dddd (weekday name),
  * ddd, Z (+02:00), plus the shortcuts "iso" (UTC), "date" (31.12.2026), "datetime" (31.12.2026 14:30), "time" (14:30),
- * "long" (Donnerstag, 31. Dezember 2026) and "unix". `lang` is de, en or es for names. Text in [brackets] is kept as it is.
+ * "long" (Donnerstag, 31. Dezember 2026) and "unix". `lang` is de, en, es or fr for names. Text in [brackets] is kept as it is.
  */
-export function formatDate(at: Date, pattern: string, tz: string = DEFAULT_TZ, lang: 'de' | 'en' | 'es' = 'de'): string {
+export function formatDate(at: Date, pattern: string, tz: string = DEFAULT_TZ, lang: 'de' | 'en' | 'es' | 'fr' = 'de'): string {
   const p = pattern || 'datetime';
   if (p === 'iso') return at.toISOString();
   if (p === 'unix') return String(Math.floor(at.getTime() / 1000));
   if (p === 'iso_local') return formatDate(at, 'YYYY-MM-DD[T]HH:mm:ssZ', tz, lang);
   const w = wallClock(at, tz);
   const ymd = ymdOf(w);
-  const names = lang === 'en' ? { m: MONTHS_EN, d: DAYS_EN } : lang === 'es' ? { m: MONTHS_ES, d: DAYS_ES } : { m: MONTHS_DE, d: DAYS_DE };
+  const names = lang === 'en' ? { m: MONTHS_EN, d: DAYS_EN } : lang === 'es' ? { m: MONTHS_ES, d: DAYS_ES } : lang === 'fr' ? { m: MONTHS_FR, d: DAYS_FR } : { m: MONTHS_DE, d: DAYS_DE };
   const dow = ['sun', 'mon', 'tue', 'wed', 'thu', 'fri', 'sat'].indexOf(weekdayKey(ymd));
-  const long = lang === 'en' ? 'dddd, MMMM D, YYYY' : lang === 'es' ? 'dddd, D [de] MMMM [de] YYYY' : 'dddd, D. MMMM YYYY';
+  const long = lang === 'en' ? 'dddd, MMMM D, YYYY' : lang === 'es' ? 'dddd, D [de] MMMM [de] YYYY' : lang === 'fr' ? 'dddd D MMMM YYYY' : 'dddd, D. MMMM YYYY';
   const preset: Record<string, string> = { date: 'DD.MM.YYYY', datetime: 'DD.MM.YYYY HH:mm', time: 'HH:mm', long };
   const off = tzOffsetMinutes(at, tz);
   const offStr = `${off < 0 ? '-' : '+'}${pad2(Math.floor(Math.abs(off) / 60))}:${pad2(Math.abs(off) % 60)}`;
@@ -608,7 +611,7 @@ export interface DateOpts {
   tz?: string;
   to_tz?: string;
   other?: unknown;
-  lang?: 'de' | 'en' | 'es';
+  lang?: 'de' | 'en' | 'es' | 'fr';
   time?: string;
   holidays?: string[];
   from?: Date;

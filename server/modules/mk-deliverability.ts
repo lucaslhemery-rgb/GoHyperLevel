@@ -3,6 +3,8 @@ import { parseRows } from '../core/db.js';
 import { bad, clampLimit, notFound, str } from '../core/http.js';
 import { ymdInTz, zonedToUtc } from '../core/time.js';
 import { now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { WARMUP_PLAN_TEXTS } from '../i18n/data/fixed-lists.js';
 import { addTags } from '../services/contacts.js';
 import { SUNSET_NAME, addressBlocks, checkSummary, ensureSunsetSegment, softBounceSuspects, suppressSoftBounces, validatePending } from '../services/mk-hygiene.js';
 import { LEVEL_LABEL, THRESHOLDS, buildReport, summary } from '../services/mk-reputation.js';
@@ -96,7 +98,7 @@ export const mkDeliverabilityModule: Module = {
 
     router.get('/api/deliverability/warmup', 'location', (ctx) => {
       const w = warmupRow(ctx.locationId);
-      return { configured: !!w, plan: w?.plan ?? null, domain: w?.domain ?? '', started_at: w?.started_at ?? null, state: stateOf(ctx.locationId), plans: planList(), target_per_day: WARMUP_TARGET };
+      return { configured: !!w, plan: w?.plan ?? null, domain: w?.domain ?? '', started_at: w?.started_at ?? null, state: stateOf(ctx.locationId), plans: localizeData(planList(), dataLang(ctx.req), WARMUP_PLAN_TEXTS, ['label', 'text']), target_per_day: WARMUP_TARGET };
     });
     router.post('/api/deliverability/warmup', 'location', (ctx) => {
       const plan = ctx.body?.plan === undefined ? 'standard' : ctx.body.plan;

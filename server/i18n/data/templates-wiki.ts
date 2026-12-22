@@ -29,4 +29,16 @@ export const WIKI_TEMPLATE_TEXTS: DataDict = {
     'Leere Seite': 'Página en blanco',
     'Ohne Vorgabe starten.': 'Empieza desde cero.',
   },
+  fr: {
+    'Meeting-Notizen': 'Notes de réunion',
+    'Agenda, Notizen, Entscheidungen und Aufgaben für ein Meeting.': "Ordre du jour, notes, décisions et tâches d'une réunion.",
+    'Prozess / SOP': 'Processus / SOP',
+    'Eine Standardarbeitsanweisung: Zweck, Schritte, Checkliste und häufige Fehler.': 'Une procédure opératoire standard : objectif, étapes, liste de contrôle et erreurs fréquentes.',
+    'Projekt-Briefing': 'Brief de projet',
+    'Ziel, Umfang, Meilensteine und Risiken auf einer Seite.': 'Objectif, périmètre, jalons et risques sur une page.',
+    'Onboarding-Handbuch': "Manuel d'intégration",
+    'Willkommensseite mit drei Unterseiten: erste Woche, Tools & Zugänge, Team & Kultur.': 'Page de bienvenue avec trois sous-pages : première semaine, outils et accès, équipe et culture.',
+    'Leere Seite': 'Page vide',
+    'Ohne Vorgabe starten.': 'Partir de zéro.',
+  },
 };

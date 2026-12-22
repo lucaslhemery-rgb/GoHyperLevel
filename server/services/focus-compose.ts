@@ -75,7 +75,7 @@ const names = (l: { id: string; name: string }[]) => l.slice(0, 20).map((x) => `
 
 export function focusPrompt(o: { today: string; tz: string; person: string; lang: Lang; catalogue: Described[]; context: FocusContext; history: string[]; request: string }): string {
   return [
-    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${o.lang === 'en' ? 'Englisch' : o.lang === 'es' ? 'Spanisch' : 'Deutsch'}.`,
+    `Heute ist ${o.today} (Zeitzone ${o.tz}). Person: ${o.person}. Sprache der Antwort: ${o.lang === 'en' ? 'Englisch' : o.lang === 'es' ? 'Spanisch' : o.lang === 'fr' ? 'Französisch' : 'Deutsch'}.`,
     '',
     '# Katalog der Widgets',
     describeCatalogue(o.catalogue),
@@ -192,33 +192,33 @@ export function validateTiles(list: { type: string; title: string; config: unkno
 
 // --- where the numbers come from -------------------------------------------------------------------------------------
 
-/** Report sources → the area (de, en, es) and the page it opens. */
-type Area = [de: string, en: string, url: string, es: string];
+/** Report sources → the area (de, en, es, fr) and the page it opens. */
+type Area = [de: string, en: string, url: string, es: string, fr: string];
 const AREAS: Record<string, Area> = {
-  opportunities: ['Opportunities', 'Opportunities', '/app/opportunities', 'Oportunidades'],
-  contacts: ['Kontakte', 'Contacts', '/app/contacts', 'Contactos'],
-  tasks: ['Aufgaben', 'Tasks', '/app/tasks', 'Tareas'],
-  conversations: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones'],
-  messages: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones'],
-  appointments: ['Kalender', 'Calendar', '/app/calendars', 'Calendario'],
-  invoices: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas'],
-  invoice_items: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas'],
-  subscriptions: ['Abos', 'Subscriptions', '/app/invoices', 'Suscripciones'],
-  tickets: ['Tickets', 'Tickets', '/app/tickets', 'Tickets'],
-  csat_responses: ['Tickets', 'Tickets', '/app/tickets', 'Tickets'],
-  form_submissions: ['Formulare', 'Forms', '/app/forms', 'Formularios'],
-  calls: ['Anrufe', 'Calls', '/app/calls', 'Llamadas'],
+  opportunities: ['Opportunities', 'Opportunities', '/app/opportunities', 'Oportunidades', 'Opportunités'],
+  contacts: ['Kontakte', 'Contacts', '/app/contacts', 'Contactos', 'Contacts'],
+  tasks: ['Aufgaben', 'Tasks', '/app/tasks', 'Tareas', 'Tâches'],
+  conversations: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones', 'Conversations'],
+  messages: ['Konversationen', 'Conversations', '/app/conversations', 'Conversaciones', 'Conversations'],
+  appointments: ['Kalender', 'Calendar', '/app/calendars', 'Calendario', 'Agenda'],
+  invoices: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas', 'Factures'],
+  invoice_items: ['Rechnungen', 'Invoices', '/app/invoices', 'Facturas', 'Factures'],
+  subscriptions: ['Abos', 'Subscriptions', '/app/invoices', 'Suscripciones', 'Abonnements'],
+  tickets: ['Tickets', 'Tickets', '/app/tickets', 'Tickets', 'Tickets'],
+  csat_responses: ['Tickets', 'Tickets', '/app/tickets', 'Tickets', 'Tickets'],
+  form_submissions: ['Formulare', 'Forms', '/app/forms', 'Formularios', 'Formulaires'],
+  calls: ['Anrufe', 'Calls', '/app/calls', 'Llamadas', 'Appels'],
 };
 const LIST_AREAS: Record<string, string> = { deals: 'opportunities', contacts: 'contacts', tasks: 'tasks', tickets: 'tickets' };
 const TYPE_AREAS: Record<string, Area> = {
   pipeline: AREAS.opportunities,
   agenda: AREAS.appointments,
   inbox: AREAS.conversations,
-  tasks: ['Projektplanung', 'Project planning', '/app/pm/my', 'Planificación de proyectos'],
-  wiki: ['Wiki', 'Wiki', '/app/wiki', 'Wiki'],
-  calc: ['Gewinnrechner', 'Profit calculator', '/app/calc', 'Calculadora de beneficios'],
+  tasks: ['Projektplanung', 'Project planning', '/app/pm/my', 'Planificación de proyectos', 'Planification'],
+  wiki: ['Wiki', 'Wiki', '/app/wiki', 'Wiki', 'Wiki'],
+  calc: ['Gewinnrechner', 'Profit calculator', '/app/calc', 'Calculadora de beneficios', 'Calcul de rentabilité'],
 };
-const REPORTS: Area = ['Berichte', 'Reports', '/app/reports', 'Informes'];
+const REPORTS: Area = ['Berichte', 'Reports', '/app/reports', 'Informes', 'Rapports'];
 const ALWAYS = ['all', ''];
 
 /** An internal address of the app ("/app/x" or "x/y"), or the fallback. */
@@ -240,14 +240,14 @@ export interface TileSource {
 
 /** Where a tile's numbers come from: the area, the period, the page to check them on. */
 export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: View | undefined, lang: Lang): TileSource {
-  const pick = (a: Area) => (lang === 'en' ? a[1] : lang === 'es' ? a[3] : a[0]);
+  const pick = (a: Area) => (lang === 'en' ? a[1] : lang === 'es' ? a[3] : lang === 'fr' ? a[4] : a[0]);
   const viewUrl = view && 'url' in view ? view.url : undefined;
   if (def.type === 'kpi' || def.type === 'chart') {
     const preset = def.type === 'kpi' ? KPI_PRESETS[String(config.preset ?? '')] : CHART_PRESETS[String(config.preset ?? '')];
     const area = AREAS[preset?.query.source ?? ''] ?? REPORTS;
     const range = String(config.range || (preset?.fixedRange ? 'all' : preset?.query.range) || '');
-    const when = ALWAYS.includes(range) ? (lang === 'en' ? 'all time' : lang === 'es' ? 'total' : 'gesamt') : rangeWords(range, lang) || range;
-    if (config.report_id) return { label: lang === 'en' ? 'Saved report' : lang === 'es' ? 'Informe guardado' : 'Gespeicherter Bericht', url: '/app/reports', hint: '' };
+    const when = ALWAYS.includes(range) ? (lang === 'en' ? 'all time' : lang === 'es' ? 'total' : lang === 'fr' ? 'total' : 'gesamt') : rangeWords(range, lang) || range;
+    if (config.report_id) return { label: lang === 'en' ? 'Saved report' : lang === 'es' ? 'Informe guardado' : lang === 'fr' ? 'Rapport enregistré' : 'Gespeicherter Bericht', url: '/app/reports', hint: '' };
     return { label: `${pick(area)} · ${when}`, url: area[2], hint: preset?.hint ?? '' };
   }
   if (def.type === 'list') {
@@ -266,7 +266,7 @@ export function sourceOf(def: WidgetDef, config: Record<string, unknown>, view: 
 const formatValue = (v: number, format: string, lang: Lang) => formatRaw(v, format, lang).replace(/[\u00a0\u202f]/g, ' ');
 
 function formatRaw(v: number, format: string, lang: Lang): string {
-  const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : 'de-DE';
+  const locale = lang === 'en' ? 'en-GB' : lang === 'es' ? 'es-ES' : lang === 'fr' ? 'fr-FR' : 'de-DE';
   const nf = (max: number) => new Intl.NumberFormat(locale, { maximumFractionDigits: max });
   switch (format) {
     case 'money':
@@ -274,9 +274,9 @@ function formatRaw(v: number, format: string, lang: Lang): string {
     case 'percent':
       return lang === 'en' ? `${nf(1).format(v)}%` : `${nf(1).format(v)} %`;
     case 'days':
-      return lang === 'en' ? `${nf(1).format(v)} days` : lang === 'es' ? `${nf(1).format(v)} días` : `${nf(1).format(v)} Tage`;
+      return lang === 'en' ? `${nf(1).format(v)} days` : lang === 'es' ? `${nf(1).format(v)} días` : lang === 'fr' ? `${nf(1).format(v)} jours` : `${nf(1).format(v)} Tage`;
     case 'minutes':
-      return lang === 'en' ? `${nf(1).format(v)} min` : lang === 'es' ? `${nf(1).format(v)} min` : `${nf(1).format(v)} Min.`;
+      return lang === 'en' ? `${nf(1).format(v)} min` : lang === 'es' ? `${nf(1).format(v)} min` : lang === 'fr' ? `${nf(1).format(v)} min` : `${nf(1).format(v)} Min.`;
     default:
       return nf(2).format(v);
   }
@@ -291,12 +291,12 @@ export function factsOf(tiles: { type: string; title: string; config: Record<str
     if (v.kind === 'report' && v.viz === 'kpi') {
       const r = v.result as { totals?: { v?: (number | null)[] }; measures?: { format?: string }[] } | null;
       const n = r?.totals?.v?.[0];
-      if (typeof n === 'number' && Number.isFinite(n)) out.push(`${x.title}: ${formatValue(n, r?.measures?.[0]?.format ?? 'number', lang)}`);
+      if (typeof n === 'number' && Number.isFinite(n)) out.push(`${x.title}${lang === 'fr' ? '\u00a0' : ''}: ${formatValue(n, r?.measures?.[0]?.format ?? 'number', lang)}`);
     } else if (v.kind === 'number' && typeof v.value === 'number') {
-      out.push(`${x.title}: ${formatValue(v.value, v.format ?? 'number', lang)}`);
+      out.push(`${x.title}${lang === 'fr' ? '\u00a0' : ''}: ${formatValue(v.value, v.format ?? 'number', lang)}`);
     } else if (v.kind === 'agenda' && Number(x.config.days) === 1) {
       const n = v.days.reduce((s, d) => s + d.items.length, 0);
-      out.push(`${lang === 'en' ? 'Appointments today' : lang === 'es' ? 'Citas de hoy' : 'Termine heute'}: ${n}`);
+      out.push(`${lang === 'en' ? 'Appointments today' : lang === 'es' ? 'Citas de hoy' : lang === 'fr' ? 'Rendez-vous du jour' : 'Termine heute'}${lang === 'fr' ? '\u00a0' : ''}: ${n}`);
     }
   }
   return out;

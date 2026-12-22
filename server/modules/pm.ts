@@ -57,6 +57,7 @@ import {
 import { DEP_LABELS, DEP_TYPES } from '../services/pm-schedule.js';
 import { BUILTIN_TEMPLATES } from '../services/pm-templates.js';
 import { dataLang, dataText } from '../i18n/data.js';
+import { DEPENDENCY_TEXTS } from '../i18n/data/fixed-lists.js';
 import { PM_TEMPLATE_TEXTS } from '../i18n/data/templates-pm.js';
 import {
   addDependency,
@@ -180,7 +181,7 @@ export const pmModule: Module = {
         team: team(app, ctx.locationId),
         priorities: PRIORITY_LABELS.map((label, value) => ({ value, label })),
         categories: CATEGORY_LABELS,
-        dependency_types: DEP_TYPES.map((t) => ({ type: t, label: DEP_LABELS[t] })),
+        dependency_types: DEP_TYPES.map((t) => ({ type: t, label: dataText(DEP_LABELS[t], dataLang(ctx.req), DEPENDENCY_TEXTS) })),
         field_types: FIELD_TYPES,
         views: VIEW_KINDS,
         max_depth: MAX_DEPTH,

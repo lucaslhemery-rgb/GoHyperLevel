@@ -1,5 +1,7 @@
 import type { App, Module } from '../core/app.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, type RawResult } from '../core/http.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { CONSENT_LABEL_TEXTS } from '../i18n/data/fixed-lists.js';
 import { getContact } from '../services/contacts.js';
 import {
   ACTIONS,
@@ -193,7 +195,7 @@ export const consentModule: Module = {
     };
 
     // --- settings -------------------------------------------------------------------------------------------------------
-    router.get('/api/consent/settings', 'location', (ctx) => ({ settings: settingsOf(app, ctx.locationId), channels: CHANNELS.map((c) => ({ key: c, label: CHANNEL_LABEL[c], purposes: CHANNEL_PURPOSES[c].map((p) => ({ key: p, label: PURPOSE_LABEL[p] })) })) }));
+    router.get('/api/consent/settings', 'location', (ctx) => ({ settings: settingsOf(app, ctx.locationId), channels: localizeData(CHANNELS.map((c) => ({ key: c, label: CHANNEL_LABEL[c], purposes: CHANNEL_PURPOSES[c].map((p) => ({ key: p, label: PURPOSE_LABEL[p] })) })), dataLang(ctx.req), CONSENT_LABEL_TEXTS, ['label']) }));
     router.put('/api/consent/settings', 'location', (ctx) => {
       writable(ctx);
       const b = ctx.body ?? {};
@@ -262,7 +264,7 @@ export const consentModule: Module = {
       return {
         contact: { id: c.id, dnd: !!c.dnd, email: c.email, phone: c.phone, source: c.source },
         policy: settingsOf(app, ctx.locationId).policy,
-        channels: Object.fromEntries(CHANNELS.map((ch) => [ch, { ...state[ch], label: STATUS_LABEL[state[ch].status], channel_label: CHANNEL_LABEL[ch] }])),
+        channels: Object.fromEntries(CHANNELS.map((ch) => [ch, { ...state[ch], label: STATUS_LABEL[state[ch].status], channel_label: dataText(CHANNEL_LABEL[ch], dataLang(ctx.req), CONSENT_LABEL_TEXTS) }])),
         events: events
           .slice()
           .reverse()

@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
-import { bad, type RawResult } from '../core/http.js';
+import { bad, type Ctx, type RawResult } from '../core/http.js';
 import { now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { REFERRAL_CATEGORY_TEXTS } from '../i18n/data/fixed-lists.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -435,7 +437,8 @@ export const referralsModule: Module = {
     });
 
     // --- agency: catalogue, defaults, overrides, clicks ------------------------------------------
-    const overview = () => {
+    // The page filters by the category's text and takes over the answer of every write: list and rows are translated together, in all three routes.
+    const overview = (ctx: Ctx) => {
       const c = config();
       const e = env();
       const clicks = new Map(db.all('SELECT * FROM referral_clicks').map((r) => [r.provider as string, r]));
@@ -459,7 +462,7 @@ export const referralsModule: Module = {
           last_click_on: k?.last_click_on ?? null,
         };
       });
-      return {
+      const out = {
         enabled: c.enabled,
         disabled_by_env: referralsDisabledByEnv(),
         env_set: Object.keys(e.links).length > 0,
@@ -468,15 +471,16 @@ export const referralsModule: Module = {
         total_clicks: providers.reduce((n, p) => n + p.clicks, 0),
         providers,
       };
+      return localizeData(out, dataLang(ctx.req), REFERRAL_CATEGORY_TEXTS, ['category', 'categories']);
     };
     router.get('/api/agency/referrals', 'admin', overview);
     router.put('/api/agency/referrals', 'admin', (ctx) => {
       save(patchConfig(config(), ctx.body));
-      return overview();
+      return overview(ctx);
     });
-    router.delete('/api/agency/referrals/clicks', 'admin', () => {
+    router.delete('/api/agency/referrals/clicks', 'admin', (ctx) => {
       db.run('DELETE FROM referral_clicks');
-      return overview();
+      return overview(ctx);
     });
 
     // --- MCP: the agent recommends the right sign-up link ------------------------------------------

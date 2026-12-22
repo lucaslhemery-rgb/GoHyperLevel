@@ -2,7 +2,7 @@ import { escapeHtml as h } from '../core/template.js';
 import type { PlanKey } from './cloud.js';
 
 /**
- * Cloud waitlist mode, the pure parts: when the mode is on, the texts of the waitlist form (German, English and Spanish, shared by
+ * Cloud waitlist mode, the pure parts: when the mode is on, the texts of the waitlist form (German, English, Spanish and French, shared by
  * the landing page, /cloud and /start), the check of a submission and the form's HTML. The module (modules/cloud-waitlist.ts) stores,
  * forwards, rate-limits and gates the signup routes; docs/cloud.md#waitlist-mode.
  *
@@ -10,9 +10,9 @@ import type { PlanKey } from './cloud.js';
  * key) – an instance that cannot charge must not look like it sells.
  */
 
-export type WlLang = 'de' | 'en' | 'es';
+export type WlLang = 'de' | 'en' | 'es' | 'fr';
 /** Every language of the waitlist texts, German (the default) first. */
-export const WL_LANGS: WlLang[] = ['de', 'en', 'es'];
+export const WL_LANGS: WlLang[] = ['de', 'en', 'es', 'fr'];
 export const isWlLang = (v: unknown): v is WlLang => WL_LANGS.includes(v as WlLang);
 export type WlPlan = PlanKey;
 export const WL_PLANS: WlPlan[] = ['solo', 'team', 'agency'];
@@ -202,6 +202,48 @@ export const WL_TEXT: Record<WlLang, WaitlistText> = {
       account: 'Iniciar sesión',
     },
     refused: 'La nube todavía no está disponible: las cuentas nuevas, las subcuentas y los pagos están bloqueados. Únete a la lista de espera o autoaloja {b} gratis.',
+  },
+  fr: {
+    h2: 'Cloud : rejoignez la liste d\'attente',
+    lead: 'Nous préparons la version cloud hébergée de {b}. Personne ne peut encore créer de compte, saisir de données de paiement ni payer quoi que ce soit. Inscrivez-vous et nous vous préviendrons dès le lancement.',
+    selfLead: 'Vous ne voulez pas attendre ? En auto-hébergement, {b} est déjà gratuit, avec toutes ses fonctions.',
+    name: 'Nom (facultatif)',
+    firstName: 'Prénom',
+    email: 'E-mail',
+    plan: 'Quelle offre vous intéresse ? (facultatif)',
+    planAny: 'Je ne sais pas encore',
+    plans: { solo: 'Cloud Solo', team: 'Cloud Team & Company', agency: 'Cloud Agence' },
+    consent: 'Oui, je souhaite recevoir un e-mail dès le lancement du cloud. Seules les données de ce formulaire sont enregistrées ; je peux me désinscrire à tout moment.',
+    privacyPrefix: 'En savoir plus dans la',
+    privacy: 'politique de confidentialité',
+    submit: 'Rejoindre la liste d\'attente',
+    note: 'Ni newsletter, ni publicité : un seul message, au lancement. Cette page n\'utilise pas de cookies.',
+    ok: 'Merci ! Nous vous préviendrons dès le lancement du cloud.',
+    doi: 'Confirmez votre adresse avec le lien de l\'e-mail que nous venons de vous envoyer.',
+    errors: {
+      email: 'Saisissez une adresse e-mail valide.',
+      consent: 'Cochez la case de consentement : sans elle, nous ne pouvons pas vous prévenir.',
+      name: 'Saisissez votre nom.',
+      stale: 'Envoi trop rapide ou page périmée : envoyez le formulaire à nouveau.',
+      rate: 'Trop de tentatives depuis cet endroit : réessayez plus tard.',
+      closed: 'La liste d\'attente n\'est pas active en ce moment.',
+      error: 'Une erreur est survenue : réessayez plus tard.',
+    },
+    soon: 'Bientôt',
+    planned: 'prévu',
+    join: 'Rejoindre la liste d\'attente',
+    selfCta: 'Auto-héberger gratuitement',
+    hp: 'Laissez ce champ vide',
+    page: {
+      title: 'Liste d\'attente',
+      h1: 'Le cloud arrive bientôt',
+      lead: 'Nous préparons la version cloud hébergée de {b}. Il n\'est pas encore possible de créer un compte et rien n\'est facturé. Rejoignez la liste d\'attente et nous vous préviendrons dès le lancement.',
+      sideH: 'Commencez dès aujourd\'hui',
+      side: 'En auto-hébergement, {b} est gratuit : toutes les fonctions, votre serveur, vos données (open source, AGPL-3.0).',
+      login: 'Vous avez déjà un compte ?',
+      account: 'Se connecter',
+    },
+    refused: 'Le cloud n\'est pas encore disponible : les nouveaux comptes, les sous-comptes et les paiements sont bloqués. Rejoignez la liste d\'attente ou auto-hébergez {b} gratuitement.',
   },
 };
 

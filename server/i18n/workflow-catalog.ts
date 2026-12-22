@@ -1,24 +1,25 @@
 import type { IncomingMessage } from 'node:http';
 import { WORKFLOW_CATALOG_EN } from './workflow-catalog-en.js';
 import { WORKFLOW_CATALOG_ES } from './workflow-catalog-es.js';
+import { WORKFLOW_CATALOG_FR } from './workflow-catalog-fr.js';
 
 /**
  * The workflow catalogue (GET /api/workflow-catalog: triggers, actions, their fields and docs) in the web app's
- * language. The catalogue is written in German; workflow-catalog-en.ts and workflow-catalog-es.ts translate its texts,
- * keyed by the German text. Only requests from the web app in English or Spanish (header x-pghl-lang) get a
+ * language. The catalogue is written in German; workflow-catalog-en.ts, workflow-catalog-es.ts and workflow-catalog-fr.ts translate its texts,
+ * keyed by the German text. Only requests from the web app in English, Spanish or French (header x-pghl-lang) get a
  * translation – the AI workflow builder, MCP and API clients keep the German catalogue they were made for.
  */
 
-export type CatalogLang = 'en' | 'es';
+export type CatalogLang = 'en' | 'es' | 'fr';
 
-const DICTS: Record<CatalogLang, Record<string, string>> = { en: WORKFLOW_CATALOG_EN, es: WORKFLOW_CATALOG_ES };
+const DICTS: Record<CatalogLang, Record<string, string>> = { en: WORKFLOW_CATALOG_EN, es: WORKFLOW_CATALOG_ES, fr: WORKFLOW_CATALOG_FR };
 /** The properties that hold text for people; everything else (types, keys, sample payloads, option values) stays as it is. */
 const TEXT_KEYS = new Set(['label', 'summary', 'doc', 'hint', 'placeholder', 'help', 'description', 'title', 'note']);
 
 /** The language a catalogue request asks for, or null for German. */
 export function catalogLang(req: IncomingMessage | undefined): CatalogLang | null {
   const lang = String(req?.headers['x-pghl-lang'] ?? '');
-  return lang === 'en' || lang === 'es' ? lang : null;
+  return lang === 'en' || lang === 'es' || lang === 'fr' ? lang : null;
 }
 
 /** One catalogue text in the language, or the German text when it has no translation. */

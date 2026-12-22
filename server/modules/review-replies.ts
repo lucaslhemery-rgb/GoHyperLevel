@@ -1,6 +1,8 @@
 import type { Module } from '../core/app.js';
-import { HttpError, bad, notFound, str } from '../core/http.js';
+import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { now } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { REVIEW_TONE_TEXTS } from '../i18n/data/review-replies.js';
 import { withDefaults as aiDefaults } from '../services/ai-context.js';
 import { MAX_REPLY, TONES, brandVoice, cleanReplySettings, finishReply, pickTone, replySystem, replyUser, withReplyDefaults, type ReplySettings } from '../services/review-replies.js';
 import { GOOGLE_REVIEW_TRIGGER } from './google-reviews.js';
@@ -112,8 +114,8 @@ export const reviewRepliesModule: Module = {
     }
 
     // --- settings -----------------------------------------------------------------------------
-    const settingsOut = (loc: string) => ({ ...settingsOf(loc), tones: Object.entries(TONES).map(([id, t]) => ({ id, label: t.label, hint: t.hint })), ai_problem: aiProblem(loc) });
-    router.get('/api/google-reviews/reply-settings', 'location', (ctx) => settingsOut(ctx.locationId));
+    const settingsOut = (ctx: Ctx, loc = ctx.locationId) => localizeData({ ...settingsOf(loc), tones: Object.entries(TONES).map(([id, t]) => ({ id, label: t.label, hint: t.hint })), ai_problem: aiProblem(loc) }, dataLang(ctx.req), REVIEW_TONE_TEXTS, ['label', 'hint']);
+    router.get('/api/google-reviews/reply-settings', 'location', (ctx) => settingsOut(ctx));
     router.put('/api/google-reviews/reply-settings', 'location', (ctx) => {
       const next = cleanReplySettings(ctx.body ?? {}, settingsOf(ctx.locationId));
       db.run(
@@ -127,7 +129,7 @@ export const reviewRepliesModule: Module = {
         next.auto_draft ? 1 : 0,
         now(),
       );
-      return settingsOut(ctx.locationId);
+      return settingsOut(ctx);
     });
 
     // --- suggestion and draft ---------------------------------------------------------------------

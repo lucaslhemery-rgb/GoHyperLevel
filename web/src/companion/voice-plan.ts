@@ -1,7 +1,7 @@
 /**
  * Who speaks the companion's answers – pure (no browser, no fetch), shared by companion/voice.ts, focus/speech.ts and the tests.
  * Default ("auto"): Google Cloud Text-to-Speech with a native male voice in the app's language – "de-DE-Chirp3-HD-Iapetus" in German,
- * "en-US-Chirp3-HD-Iapetus" in English, "es-ES-Chirp3-HD-Iapetus" in Spanish – through the sub-account's own "Google Cloud Speech" connection. Without a matching connection
+ * "en-US-Chirp3-HD-Iapetus" in English, "es-ES-Chirp3-HD-Iapetus" in Spanish, "fr-FR-Chirp3-HD-Iapetus" in French – through the sub-account's own "Google Cloud Speech" connection. Without a matching connection
  * the browser speaks – a natural male voice in that language when the default voice is chosen and no browser voice is picked.
  * "account" = the sub-account's own voice as before 1.0.53 (Einstellungen → Stimme), "browser" = always the browser's.
  * With kie.ai as provider "auto" is the ElevenLabs voice "Brian", told the app's language (no accent in any of them).
@@ -9,15 +9,15 @@
 
 export const DEFAULT_TTS_PROVIDER = 'google_speech';
 export const DEFAULT_TTS_VOICE = 'auto';
-export const JARVIS_VOICES = { de: 'de-DE-Chirp3-HD-Iapetus', en: 'en-US-Chirp3-HD-Iapetus', es: 'es-ES-Chirp3-HD-Iapetus' } as const;
-export type Lang = 'de' | 'en' | 'es';
+export const JARVIS_VOICES = { de: 'de-DE-Chirp3-HD-Iapetus', en: 'en-US-Chirp3-HD-Iapetus', es: 'es-ES-Chirp3-HD-Iapetus', fr: 'fr-FR-Chirp3-HD-Iapetus' } as const;
+export type Lang = 'de' | 'en' | 'es' | 'fr';
 /** Jarvis per speaking provider – the same table as server/services/companion-prefs.ts (tests/kie-jarvis-voice.test.ts keeps them equal). */
-export const JARVIS_PROVIDER_VOICES: Record<string, { de: string; en: string; es: string }> = {
+export const JARVIS_PROVIDER_VOICES: Record<string, { de: string; en: string; es: string; fr: string }> = {
   google_speech: JARVIS_VOICES,
-  kie: { de: 'nPczCjzI2devNBz1zQrb', en: 'nPczCjzI2devNBz1zQrb', es: 'nPczCjzI2devNBz1zQrb' },
+  kie: { de: 'nPczCjzI2devNBz1zQrb', en: 'nPczCjzI2devNBz1zQrb', es: 'nPczCjzI2devNBz1zQrb', fr: 'nPczCjzI2devNBz1zQrb' },
 };
 /** Shown for "auto" in the settings, per provider. */
-export const JARVIS_VOICE_LABELS: Record<string, { de: string; en: string; es: string }> = { google_speech: JARVIS_VOICES, kie: { de: 'Brian (ElevenLabs)', en: 'Brian (ElevenLabs)', es: 'Brian (ElevenLabs)' } };
+export const JARVIS_VOICE_LABELS: Record<string, { de: string; en: string; es: string; fr: string }> = { google_speech: JARVIS_VOICES, kie: { de: 'Brian (ElevenLabs)', en: 'Brian (ElevenLabs)', es: 'Brian (ElevenLabs)', fr: 'Brian (ElevenLabs)' } };
 /**
  * 'auto' and the 1.0.53 default (a British voice that read German with an accent) → the Jarvis voice of the provider in the language
  * ('' for providers without one: their own default voice).
@@ -25,7 +25,7 @@ export const JARVIS_VOICE_LABELS: Record<string, { de: string; en: string; es: s
 export const resolveVoice = (voice: string, lang: Lang, provider: string = DEFAULT_TTS_PROVIDER): string => {
   if (voice !== 'auto' && voice !== 'en-GB-Neural2-B') return voice;
   const v = JARVIS_PROVIDER_VOICES[provider];
-  return v ? v[lang === 'en' || lang === 'es' ? lang : 'de'] : '';
+  return v ? v[lang === 'en' || lang === 'es' || lang === 'fr' ? lang : 'de'] : '';
 };
 export const BROWSER_TTS = 'browser';
 export const ACCOUNT_TTS = 'account';
@@ -88,11 +88,12 @@ const MALE = {
   de: /\b(Conrad|Killian|Florian|Ralf|Bernd|Christoph|Kasper|Klaus|Markus|Yannick|Viktor|Martin|Jonas|Stefan|Hans)\b/i,
   en: /\b(Andrew|Brian|Guy|Christopher|Eric|Roger|Steffan|Davis|Tony|Jason|Aaron|Evan|Nathan|Tom|Alex|Fred)\b|US English Male/i,
   es: /\b(Alvaro|Jorge|Juan|Diego|Carlos|Gonzalo|Tomas|Arnau|Dario|Elias|Saul|Teo|Pablo|Raul|Pedro)\b/i,
+  fr: /\b(Thomas|Nicolas|Daniel|Henri|Paul|Claude|Antoine|Mathieu|Jacques|Remy|Guillaume|Alain|Jerome|Maurice|Yves)\b/i,
 };
 const NATURAL = /Natural|Neural|Online|Premium|Enhanced/i;
 /** The browser's voice for Jarvis: a natural male voice of the language, else any natural one, else any voice of the language. */
 export function pickNativeVoice<V extends { name: string; lang: string }>(voices: V[], lang: Lang): V | null {
-  const region = lang === 'en' ? /^en[-_]US/i : lang === 'es' ? /^es[-_]ES/i : /^de[-_]DE/i;
+  const region = lang === 'en' ? /^en[-_]US/i : lang === 'es' ? /^es[-_]ES/i : lang === 'fr' ? /^fr[-_]FR/i : /^de[-_]DE/i;
   const ofLang = voices.filter((v) => v.lang.toLowerCase().startsWith(lang));
   const rank = (v: V) => (region.test(v.lang) ? 0 : 4) + (MALE[lang].test(v.name) ? 0 : 2) + (NATURAL.test(v.name) ? 0 : 1);
   return ofLang.slice().sort((a, b) => rank(a) - rank(b))[0] ?? null;

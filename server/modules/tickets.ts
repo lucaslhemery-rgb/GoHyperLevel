@@ -565,7 +565,7 @@ export const ticketsModule: Module = {
       const fs = form?.settings ?? {};
       if (!form || !fs.create_ticket || !e.data.contactId) return;
       const answers: Record<string, any> = e.data.answers ?? {};
-      const subjectKey = Object.keys(answers).find((k) => /betreff|subject|anliegen|thema/i.test(k));
+      const subjectKey = Object.keys(answers).find((k) => /betreff|subject|anliegen|thema|objet|asunto/i.test(k));
       const lines = Object.entries(answers).map(([k, v]) => `${k}: ${Array.isArray(v) ? v.join(', ') : v}`);
       const t = createTicket(
         app,

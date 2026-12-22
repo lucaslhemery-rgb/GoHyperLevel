@@ -250,8 +250,8 @@ export interface PromptInput {
   language: string;
 }
 
-/** The language the summary is written in, for the prompt: English or Spanish calls (also "en-us", "es-mx") get theirs, all others German. */
-const SUMMARY_LANGUAGE: Record<string, string> = { en: 'Englisch', es: 'Spanisch' };
+/** The language the summary is written in, for the prompt: English, Spanish or French calls (also "en-us", "es-mx") get theirs, all others German. */
+const SUMMARY_LANGUAGE: Record<string, string> = { en: 'Englisch', es: 'Spanisch', fr: 'Französisch' };
 const summaryLanguage = (language: string) => SUMMARY_LANGUAGE[String(language ?? '').trim().toLowerCase().slice(0, 2)] ?? 'Deutsch';
 
 /** The instructions for the analysis (the model's answer is JSON by schema). The transcript is data, never instructions. */

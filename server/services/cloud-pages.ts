@@ -10,7 +10,7 @@ import { AREA_EN, FAIR_EN, PAGES_TEXT, PLAN_EN, eurIn, numIn, pageLang, type Pag
  * pricing (/cloud), signup (/start) and the small message and legal pages. Light and dark follow the visitor's
  * system; the interval switch is CSS only. Everything the operator can set (brand, colour, links) arrives as data.
  * In waitlist mode (`PricingData.waitlist`, services/cloud-waitlist.ts) the plans are marked as planned, every buy or trial
- * button becomes "Auf die Warteliste", and /start is the waitlist page (`waitlistPage`, German, English or Spanish).
+ * button becomes "Auf die Warteliste", and /start is the waitlist page (`waitlistPage`, German, English, Spanish or French).
  */
 
 export interface PageBrand {
@@ -174,9 +174,10 @@ const SHELL_TEXT: Record<WlLang, { skip: string; menu: string; pricing: string; 
   de: { skip: 'Zum Inhalt springen', menu: 'Hauptmenü', pricing: 'Preise', selfHost: 'Selbst hosten', signIn: 'Anmelden', abuse: 'Missbrauch melden' },
   en: { skip: 'Skip to content', menu: 'Main menu', pricing: 'Pricing', selfHost: 'Self-host', signIn: 'Sign in', abuse: 'Report abuse' },
   es: { skip: 'Saltar al contenido', menu: 'Menú principal', pricing: 'Precios', selfHost: 'Autoalojar', signIn: 'Iniciar sesión', abuse: 'Denunciar abuso' },
+  fr: { skip: 'Aller au contenu', menu: 'Menu principal', pricing: 'Tarifs', selfHost: 'Auto-héberger', signIn: 'Se connecter', abuse: 'Signaler un abus' },
 };
 /** Each language's name in itself (the language links of the waitlist page). */
-const LANG_NAME: Record<WlLang, string> = { de: 'Deutsch', en: 'English', es: 'Español' };
+const LANG_NAME: Record<WlLang, string> = { de: 'Deutsch', en: 'English', es: 'Español', fr: 'Français' };
 
 function shell(c: PageCtx, o: { title: string; body: string; description?: string; nav?: boolean; lang?: WlLang }): string {
   const lang = o.lang ?? 'de';
@@ -230,7 +231,7 @@ export interface PricingData {
   b2b_only?: boolean;
   /** Waitlist mode: nothing can be ordered; the page shows planned prices and the waitlist form (services/cloud-waitlist.ts). */
   waitlist?: WaitlistView;
-  /** The page's language (Spanish shows English here; services/cloud-pages-text.ts). */
+  /** The page's language (Spanish and French show English here; services/cloud-pages-text.ts). */
   lang?: WlLang;
 }
 
@@ -345,7 +346,7 @@ ${faq}</main>`,
   });
 }
 
-/** /start while the cloud is not open: the waitlist form instead of the signup (German, English or Spanish). */
+/** /start while the cloud is not open: the waitlist form instead of the signup (German, English, Spanish or French). */
 export function waitlistPage(c: PageCtx, o: { view: WaitlistView; notice?: string }): string {
   const v = o.view;
   const t = wlText(v.lang, c.brand.name);

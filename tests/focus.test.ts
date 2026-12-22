@@ -61,6 +61,23 @@ describe('rules without AI: each intent → its widgets', () => {
     expect(planRules('hola', 'es').say).toMatch(/^No he encontrado una vista adecuada/);
   });
 
+  it('understands French and answers in French', () => {
+    expect(types(planRules('opportunités ouvertes', 'fr'))).toEqual(['kpi:open_pipeline_value', 'kpi:open_deals', 'list:deals', 'pipeline']);
+    expect(planRules('opportunités ouvertes', 'fr').tiles[0].title).toBe('Valeur du pipeline ouvert');
+    expect(planRules("chiffre d'affaires du mois dernier", 'fr').say).toBe("Voici votre chiffre d'affaires le mois dernier.");
+    expect(types(planRules("qu'est-ce qui est en retard ?", 'fr'))[0]).toBe('kpi:overdue_tasks');
+    expect(types(planRules("rendez-vous d'aujourd'hui", 'fr'))).toEqual(['kpi:appointments', 'agenda']);
+    expect(planRules('nouveaux contacts cette semaine', 'fr').tiles[0].config.range).toBe('this_week');
+    expect(planRules('nouveaux contacts hier', 'fr').tiles[0].config.range).toBe('yesterday');
+    expect(types(planRules('messages non lus', 'fr'))).toEqual(['kpi:unread_conversations', 'inbox']);
+    expect(planRules('envoyez un e-mail à Anna', 'fr').tiles).toHaveLength(0);
+    expect(planRules('salut', 'fr').say).toMatch(/^Je n'ai pas trouvé de vue adaptée/);
+    // "mes" (my in French, a month in Spanish) and "hier" (yesterday in French, here in German) only count in French
+    expect(planRules('mes tâches', 'fr').tiles.some((x) => x.config.mine === true)).toBe(true);
+    expect(planRules('contactos de este mes', 'es').tiles[0].config).toEqual(planRules('contacts this month', 'en').tiles[0].config);
+    expect(planRules('Was sind hier die neuen Kontakte?').tiles[0].config.range).not.toBe('yesterday');
+  });
+
   it('gives an overview for anything else, combines two subjects, and follows up on the last question', () => {
     const other = planRules('Wie wird das Wetter morgen?');
     expect(other.fallback).toBe(true);

@@ -4,6 +4,8 @@ import { HttpError, bad, html, notFound, redirect, str, type Ctx } from '../core
 import { messagePage } from '../core/page.js';
 import { openIfSealed, sealSecret } from '../core/secrets.js';
 import { id, now, sha256, token } from '../core/util.js';
+import { dataLang, localizeData } from '../i18n/data.js';
+import { MCP_PRESET_TEXTS } from '../i18n/data/fixed-lists.js';
 import { addAgentToolSource, untrustedData, type AgentTool } from '../services/agent-tool-sources.js';
 import { coerceArgs, renderArgs, type JsonSchema } from '../services/composio-schema.js';
 import { contactVars, getContact } from '../services/contacts.js';
@@ -598,7 +600,7 @@ export const mcpClientModule: Module = {
     });
 
     // --- presets ----------------------------------------------------------------------------------------
-    router.get('/api/mcp-presets', 'user', () => ({ presets: MCP_PRESETS, callback_url: redirectUri() }));
+    router.get('/api/mcp-presets', 'user', (ctx) => ({ presets: localizeData(MCP_PRESETS, dataLang(ctx.req), MCP_PRESET_TEXTS, ['name', 'note', 'token_hint']), callback_url: redirectUri() }));
 
     // --- agency routes -------------------------------------------------------------------------------------
     const agencyOne = (ctx: Ctx) => ownOf(null, ctx.params.id);

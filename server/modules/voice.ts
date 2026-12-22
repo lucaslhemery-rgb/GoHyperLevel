@@ -25,7 +25,7 @@ import { resolveTtsVoice } from '../services/companion-prefs.js';
 /** One person may start this many calls of a kind per minute (the providers bill per use). */
 const RATE: Record<string, number> = { transcribe: 40, speak: 40, test: 15 };
 /** The language the companion says it speaks (`lang` of a speak request): one of the app's languages, else none. */
-const spokenLang = (v: unknown): 'de' | 'en' | 'es' | undefined => (v === 'de' || v === 'en' || v === 'es' ? v : undefined);
+const spokenLang = (v: unknown): 'de' | 'en' | 'es' | 'fr' | undefined => (v === 'de' || v === 'en' || v === 'es' || v === 'fr' || v === 'fr' ? v : undefined);
 
 export const voiceModule: Module = {
   name: 'voice',

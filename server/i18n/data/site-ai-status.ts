@@ -20,4 +20,10 @@ export const SITE_AI_STATUS_TEXTS: DataDict = {
     'Website für eine Physiotherapie-Praxis mit Leistungen, Team, Kontakt und Online-Terminbuchung.': 'Sitio web para una consulta de fisioterapia con servicios, equipo, contacto y reserva de citas online.',
     'Landingpage für ein kostenloses Webinar über Steuern sparen für Selbstständige.': 'Landing page para un webinar gratuito sobre cómo ahorrar impuestos para autónomos.',
   },
+  fr: {
+    'Landingpage für meinen Malerbetrieb in Köln: kostenloses Angebot für Innenanstrich anfordern.': 'Landing page pour mon entreprise de peinture à Lyon : demander un devis gratuit pour la peinture intérieure.',
+    'Funnel für einen Online-Kurs „Social Media für Handwerker“: Opt-in für ein Gratis-Video, dann Verkaufsseite und Danke-Seite.': 'Funnel pour une formation en ligne « Les réseaux sociaux pour les artisans » : inscription pour une vidéo gratuite, puis page de vente et page de remerciement.',
+    'Website für eine Physiotherapie-Praxis mit Leistungen, Team, Kontakt und Online-Terminbuchung.': 'Site web pour un cabinet de kinésithérapie avec prestations, équipe, contact et prise de rendez-vous en ligne.',
+    'Landingpage für ein kostenloses Webinar über Steuern sparen für Selbstständige.': "Landing page pour un webinaire gratuit sur la réduction d'impôts pour les indépendants.",
+  },
 };

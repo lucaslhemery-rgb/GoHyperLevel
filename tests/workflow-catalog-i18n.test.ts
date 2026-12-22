@@ -2,6 +2,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { startTestApp } from './helpers';
 import { WORKFLOW_CATALOG_EN } from '../server/i18n/workflow-catalog-en';
 import { WORKFLOW_CATALOG_ES } from '../server/i18n/workflow-catalog-es';
+import { WORKFLOW_CATALOG_FR } from '../server/i18n/workflow-catalog-fr';
 import { localizeCatalog } from '../server/i18n/workflow-catalog';
 
 const TEXT_KEYS = new Set(['label', 'summary', 'doc', 'hint', 'placeholder', 'help', 'description', 'title', 'note']);
@@ -35,11 +36,13 @@ describe('workflow catalogue in English and Spanish', () => {
     expect(all.length).toBeGreaterThan(500);
     expect(all.filter((s) => !(s in WORKFLOW_CATALOG_EN))).toEqual([]);
     expect(all.filter((s) => !(s in WORKFLOW_CATALOG_ES))).toEqual([]);
+    expect(all.filter((s) => !(s in WORKFLOW_CATALOG_FR))).toEqual([]);
   });
 
   it('sends the texts in the language of the web app and German to everyone else', async () => {
     const en = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'en' })).data;
     const es = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'es' })).data;
+    const fr = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'fr' })).data;
     const de = (await t.api.get('/api/workflow-catalog', { 'x-pghl-lang': 'de' })).data;
     expect(de).toEqual(german);
     // Same shape and keys: only the texts differ.
@@ -48,6 +51,7 @@ describe('workflow catalogue in English and Spanish', () => {
     const first = german.actions[0];
     expect(en.actions[0].label).toBe(WORKFLOW_CATALOG_EN[first.label]);
     expect(es.actions[0].label).toBe(WORKFLOW_CATALOG_ES[first.label]);
+    expect(fr.actions[0].label).toBe(WORKFLOW_CATALOG_FR[first.label]);
     expect(en.categories.map((c: any) => c.label)).toEqual(german.categories.map((c: any) => WORKFLOW_CATALOG_EN[c.label]));
     // Example payloads stay as the workflow engine produces them.
     expect(en.triggers.map((x: any) => x.sample)).toEqual(german.triggers.map((x: any) => x.sample));

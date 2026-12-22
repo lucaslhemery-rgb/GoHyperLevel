@@ -2,8 +2,8 @@ import type { PlanKey } from './cloud.js';
 import type { WlLang } from './cloud-waitlist.js';
 
 /**
- * The words of the pricing page (/cloud) and the signup (/start) in German and English. Spanish visitors get English here (the waitlist
- * pages speak Spanish; services/cloud-waitlist.ts). German stays the default. The legal documents stay German (cloud-legal.ts).
+ * The words of the pricing page (/cloud) and the signup (/start) in German and English. Spanish and French visitors get English here (the waitlist
+ * pages speak Spanish and French; services/cloud-waitlist.ts). German stays the default. The legal documents stay German (cloud-legal.ts).
  */
 
 export type PageLang = 'de' | 'en';

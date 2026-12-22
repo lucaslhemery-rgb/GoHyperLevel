@@ -29,4 +29,15 @@ export const APPEARANCE_TEXTS: DataDict = {
     'Stil & Fenster (Formen, Schrift, Hintergrund)': 'Estilo y ventanas (formas, tipo de letra, fondo)',
     'Sichtbare Bereiche': 'Áreas visibles',
   },
+  fr: {
+    'Von deiner Agentur festgelegt: {v0}': 'Défini par votre agence : {v0}',
+    'Theme und Hell/Dunkel': 'Thème et mode clair/sombre',
+    Akzentfarbe: "Couleur d'accent",
+    Bereichsfarben: 'Couleurs des sections',
+    'Seitenleiste (voll/schmal)': 'Barre latérale (complète/réduite)',
+    'Icon-Pack': "Pack d'icônes",
+    'Dichte und Schriftgröße': 'Densité et taille de police',
+    'Stil & Fenster (Formen, Schrift, Hintergrund)': 'Style et fenêtres (formes, police, fond)',
+    'Sichtbare Bereiche': 'Sections visibles',
+  },
 };

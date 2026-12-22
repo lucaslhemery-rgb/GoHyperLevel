@@ -12,6 +12,7 @@ import { BOARD_DATA_TEXTS } from '../i18n/data/boards-data.js';
 import { BOARD_TEMPLATE_TEXTS } from '../i18n/data/templates-boards.js';
 import { ERRORS_EN } from '../i18n/errors-en.js';
 import { ERRORS_ES } from '../i18n/errors-es.js';
+import { ERRORS_FR } from '../i18n/errors-fr.js';
 import type { WidgetData } from './boards-data.js';
 import type { BoardSpec, WidgetInst } from './boards-model.js';
 import type { ListRow, View } from './boards-widgets.js';
@@ -20,13 +21,15 @@ import type { ListRow, View } from './boards-widgets.js';
 const DICT: DataDict = {
   en: { ...BOARD_TEMPLATE_TEXTS.en, ...BOARD_DATA_TEXTS.en },
   es: { ...BOARD_TEMPLATE_TEXTS.es, ...BOARD_DATA_TEXTS.es },
+  fr: { ...BOARD_TEMPLATE_TEXTS.fr, ...BOARD_DATA_TEXTS.fr },
 };
 /** For messages and reasons also the app's error texts: a guard's refusal, a route's problem, the names of the areas. */
 const FULL: DataDict = {
   en: { ...ERRORS_EN, ...DICT.en },
   es: { ...ERRORS_ES, ...DICT.es },
+  fr: { ...ERRORS_FR, ...DICT.fr },
 };
-const INTL: Record<DataLang, string> = { en: 'en-GB', es: 'es-ES' };
+const INTL: Record<DataLang, string> = { en: 'en-GB', es: 'es-ES', fr: 'fr-FR' };
 /** The currency signs de-DE writes instead of the ISO code. */
 const SIGN: Record<string, string> = { '€': 'EUR', $: 'USD', '£': 'GBP', '¥': 'JPY', '₹': 'INR', 'R$': 'BRL', 'AU$': 'AUD', 'CA$': 'CAD', 'NZ$': 'NZD', 'HK$': 'HKD', 'MX$': 'MXN', 'CN¥': 'CNY' };
 /** An amount as Intl de-DE writes it ("12.500 €", "-3.000 CHF"): the no-break space before the currency marks it. */
@@ -109,7 +112,7 @@ function viewText(view: View, w: WidgetInst | undefined, lang: DataLang): View {
     case 'list':
       return { ...view, rows: view.rows.map((r) => listRow(r, w, lang)), empty: opt(view.empty) };
     case 'table': {
-      const me = w?.type === 'sales_leaderboard' ? (lang === 'en' ? ' (you)' : ' (tú)') : null;
+      const me = w?.type === 'sales_leaderboard' ? ({ en: ' (you)', es: ' (tú)', fr: ' (vous)' } as const)[lang] : null;
       return {
         ...view,
         columns: view.columns.map((c) => ({ ...c, label: t(c.label) })),

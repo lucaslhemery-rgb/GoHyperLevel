@@ -200,6 +200,17 @@ describe('the growth review (services/growth-review.ts)', () => {
     expect(a).not.toMatch(/Umsatz|Rechnung|Nächste/);
   });
 
+  it('speaks French: the weekly line, items, drafts and the rules’ answer', () => {
+    const r = computeReview(seeded(), { lang: 'fr', kind: 'weekly' });
+    expect(r.say).toMatch(/de chiffre d'affaires \(−100\s% par rapport à la semaine précédente\), 1 nouveau lead/);
+    expect(r.say).toMatch(/2 opportunités gagnées pour 5\s000\s€, taux de signature de 67\s%/);
+    expect(r.risks.find((x) => x.key === 'risk:overdue_invoices')!.title).toMatch(/^1 facture en retard · 1\s200\s€ à encaisser$/);
+    expect(r.opportunities.find((x) => x.key === 'opp:stale_deals')!.action).toMatchObject({ label: expect.stringMatching(/^Relancer «\sWebsite-Relaunch\s»$/), draft: expect.stringMatching(/^Bonjour Anna,/) });
+    const a = rulesAnswer(r, { lang: 'fr', question: 'Où en sont mes factures ?', seed: 's1' });
+    expect(a).toMatch(/Prochaines étapes que je peux préparer/);
+    expect(a).not.toMatch(/Umsatz|Rechnung|Nächste/);
+  });
+
   it('the initiative’s rules vary their sentence per record and day', () => {
     const says = Array.from({ length: 8 }, (_, i) => rulesSuggestions({ steps: [{ key: 'deal:o1', label: '„Relaunch“ nachfassen', entity: { type: 'opportunity', id: 'o1', label: 'Relaunch' } }], candidates: [{ ref: 'h1', type: 'opportunity', id: 'o1', label: 'Relaunch', facts: 'offener Deal' }], level: 'high', history: [], now: NOW + i * DAY, lang: 'de' })[0].say);
     expect(new Set(says).size).toBeGreaterThan(1);

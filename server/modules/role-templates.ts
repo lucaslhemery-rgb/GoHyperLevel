@@ -3,6 +3,8 @@ import { parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, str, type Ctx } from '../core/http.js';
 import { PERMISSIONS, cleanPermissions, requiredPermission, type Permission } from '../core/permissions.js';
 import { id, now } from '../core/util.js';
+import { dataLang, dataText, localizeData } from '../i18n/data.js';
+import { PERMISSION_TEXTS, ROLE_PRESET_TEXTS } from '../i18n/data/fixed-lists.js';
 import type { Tool } from './mcp.js';
 
 /**
@@ -73,10 +75,11 @@ export const roleTemplatesModule: Module = {
       if (ctx.viaApiKey) throw new HttpError(403, 'Rollen nur mit Anmeldung ändern – nicht mit einem Schlüssel');
     };
 
-    router.get('/api/role-templates', 'admin', () => ({
+    // Presets and areas in the web app's language (server/i18n/data/fixed-lists.ts); the stored roles keep their own names.
+    router.get('/api/role-templates', 'admin', (ctx) => ({
       templates: list(),
-      presets: ROLE_PRESETS,
-      permissions: PERMISSIONS,
+      presets: localizeData(ROLE_PRESETS, dataLang(ctx.req), ROLE_PRESET_TEXTS, ['name', 'description']),
+      permissions: Object.fromEntries(Object.entries(PERMISSIONS).map(([k, v]) => [k, dataText(v, dataLang(ctx.req), PERMISSION_TEXTS)])),
       assignments: Object.fromEntries(db.all<{ user_id: string; template_id: string }>('SELECT user_id, template_id FROM user_role_templates').map((r) => [r.user_id, r.template_id])),
     }));
     router.post('/api/role-templates', 'admin', (ctx) => {

@@ -74,8 +74,8 @@ describe('voice activity and turns (pure)', () => {
   });
 
   it('"danke Jarvis", "stopp", "das war’s" end the conversation – a real request does not', () => {
-    for (const s of ['Danke Jarvis.', 'stopp', 'Das war’s', "das war's für jetzt", 'Jarvis, danke!', 'Thanks, that’s all', 'bye', 'Danke, Max', 'tschüss']) expect(isEndPhrase(s, s.includes('Max') ? 'Max' : 'Jarvis'), s).toBe(true);
-    for (const s of ['Danke, und schick Anna noch die Rechnung', 'Stopp die Kampagne für Mai', 'Was brennt?', 'das war gut, was noch?']) expect(isEndPhrase(s), s).toBe(false);
+    for (const s of ['Danke Jarvis.', 'stopp', 'Das war’s', "das war's für jetzt", 'Jarvis, danke!', 'Thanks, that’s all', 'bye', 'Danke, Max', 'tschüss', 'Merci Jarvis', 'Merci, c’est tout', 'au revoir']) expect(isEndPhrase(s, s.includes('Max') ? 'Max' : 'Jarvis'), s).toBe(true);
+    for (const s of ['Danke, und schick Anna noch die Rechnung', 'Stopp die Kampagne für Mai', 'Was brennt?', 'das war gut, was noch?', 'Merci, envoie aussi la facture']) expect(isEndPhrase(s), s).toBe(false);
   });
 });
 
@@ -99,6 +99,7 @@ describe('speaking while the agent writes (pure)', () => {
     expect(taskLine('confirm', 'Mail an Bert', 'de')).toMatch(/Bestätigung/);
     expect(taskLine('failed', 'Export', 'en')).toBe('That did not work: Export.');
     expect(taskLine('done', 'Exportar', 'es')).toBe('Hecho: Exportar.');
+    expect(taskLine('done', 'Exporter', 'fr')).toMatch(/^Terminé\s: Exporter\.$/);
     expect(['Un momento, lo reviso …', 'Enseguida – dame un segundo.']).toContain(filler('es', () => 0));
   });
 
@@ -155,6 +156,7 @@ describe('trigger registry and routing (pure)', () => {
     expect(digestSay(['A', 'B', 'C', 'D'], 'de')).toBe('Seit dem letzten Check-in: A; B; C und 1 weitere.');
     expect(triggerMessage('message_unanswered', { conversationId: 'v', contact: { first_name: 'Bo' }, minutes: 150 }, 'es')!.say).toBe('Bo lleva 2 horas esperando una respuesta. ¿Respondo?');
     expect(digestSay(['A', 'B', 'C', 'D'], 'es')).toBe('Desde el último check-in: A; B; C y 1 más.');
+    expect(digestSay(['A', 'B', 'C', 'D'], 'fr')).toMatch(/^Depuis le dernier passage\s: A; B; C et 1 de plus\.$/);
   });
 
   it('prefs: window, engine, initiative and trigger overrides validated', () => {

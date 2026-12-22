@@ -89,7 +89,7 @@ export const windowExpired = (openedAt: number, t: number, windowMs: number, hea
 /** A turn that goes on and on is cut here (then sent like any other). */
 export const MAX_TURN_MS = 30_000;
 
-/** "Danke Max", "stopp", "das war's", "thanks, that's all" … – the person ends the conversation (`name` = the assistant's). Pure. */
+/** "Danke Max", "stopp", "das war's", "thanks, that's all", "merci, c'est tout" … – the person ends the conversation (`name` = the assistant's). Pure. */
 export function isEndPhrase(text: string, name = 'Assistent'): boolean {
   const n = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   const t = text
@@ -101,7 +101,7 @@ export function isEndPhrase(text: string, name = 'Assistent'): boolean {
     .trim()
     .replace(new RegExp(`^(${n.toLowerCase()}|hey ${n.toLowerCase()}) `), '')
     .replace(new RegExp(` ${n.toLowerCase()}$`), '');
-  return /^(danke( schön| dir| sehr)?|vielen dank|stopp?|halt|das war'?s( schon| für jetzt)?|das wär'?s|das reicht|tschüss|ciao|ende|fertig|gute nacht|thanks?( you)?( that'?s (all|it))?|that'?s (all|it)|bye|goodbye|stop|cheers)$/.test(t);
+  return /^(danke( schön| dir| sehr)?|vielen dank|stopp?|halt|das war'?s( schon| für jetzt)?|das wär'?s|das reicht|tschüss|ciao|ende|fertig|gute nacht|thanks?( you)?( that'?s (all|it))?|that'?s (all|it)|bye|goodbye|stop|cheers|merci( beaucoup| bien)?( c'est tout)?|c'est tout( merci)?|ça suffit|au revoir|bonne nuit)$/.test(t);
 }
 
 export type ConvPhase = 'idle' | 'listening' | 'thinking' | 'speaking';

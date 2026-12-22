@@ -88,6 +88,22 @@ const T: Record<WlLang, LaunchText> = {
     regards: 'Saludos',
     locale: 'es-ES',
   },
+  fr: {
+    subject: (b) => `${b} Cloud est ouvert`,
+    hello: (n) => (n ? `Bonjour ${n},` : 'Bonjour,'),
+    intro: (b, d) =>
+      `le ${d}, vous avez rejoint la liste d'attente de ${b} Cloud. Le service est maintenant ouvert : CRM, boîte de réception, funnels, automatisations et agents IA dans une seule application, hébergée à Francfort (Allemagne), sans serveur à gérer.`,
+    plan: (p) => `Vous étiez intéressé par l'offre ${p} ; vous choisissez l'offre en créant votre compte et pouvez en changer plus tard.`,
+    trial: (d, card) => (d > 0 ? `Vous pouvez l'essayer gratuitement pendant ${d} jours${card ? ' : vous n\'êtes débité qu\'après l\'essai' : ''}. Résiliable à tout moment.` : 'Résiliable à tout moment.'),
+    b2b: 'Le cloud s\'adresse aux entreprises et aux indépendants.',
+    button: 'Créer votre compte',
+    once: 'Vous recevez ce message une seule fois, parce que vous avez rejoint la liste d\'attente. Nous ne vous enverrons aucune autre publicité.',
+    remove: 'Me retirer de la liste d\'attente',
+    fallback: 'Si le bouton ne fonctionne pas :',
+    questions: 'Des questions ?',
+    regards: 'Bien cordialement',
+    locale: 'fr-FR',
+  },
 };
 
 const day = (iso: string, locale: string) => {
@@ -112,4 +128,5 @@ export const REMOVE_TEXT: Record<WlLang, { title: string; ask: string; button: s
   de: { title: 'Von der Warteliste austragen', ask: 'Soll dein Eintrag ({email}) von der Warteliste gelöscht werden?', button: 'Eintrag löschen', done: 'Erledigt – dein Eintrag ist gelöscht.', gone: 'Diesen Eintrag gibt es nicht (mehr).' },
   en: { title: 'Leave the waitlist', ask: 'Delete your entry ({email}) from the waitlist?', button: 'Delete my entry', done: 'Done – your entry is deleted.', gone: 'This entry does not exist (any more).' },
   es: { title: 'Salir de la lista de espera', ask: '¿Borrar tu entrada ({email}) de la lista de espera?', button: 'Borrar mi entrada', done: 'Hecho: tu entrada se ha borrado.', gone: 'Esta entrada ya no existe.' },
+  fr: { title: 'Quitter la liste d\'attente', ask: 'Supprimer votre inscription ({email}) de la liste d\'attente ?', button: 'Supprimer mon inscription', done: 'C\'est fait : votre inscription est supprimée.', gone: 'Cette inscription n\'existe pas ou plus.' },
 };

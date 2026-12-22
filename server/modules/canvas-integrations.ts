@@ -104,7 +104,7 @@ const has = (t: string, re: RegExp) => re.test(t.toLowerCase());
 function stepFor(text: string): Record<string, any> {
   const t = text.replace(/\s+/g, ' ').trim();
   const num = Number(t.match(/(\d+)/)?.[1] ?? 1) || 1;
-  if (has(t, /\b(warte|warten|wait|pause)\b/)) return { type: 'wait', mode: 'delay', amount: num, unit: has(t, /stunde|hour/) ? 'hours' : has(t, /minute/) ? 'minutes' : 'days' };
+  if (has(t, /\b(warte|warten|wait|pause|attendre|esperar?)\b/)) return { type: 'wait', mode: 'delay', amount: num, unit: has(t, /stunde|hour|heure|hora/) ? 'hours' : has(t, /minute/) ? 'minutes' : 'days' };
   if (has(t, /\bsms\b/)) return { type: 'send_sms', body: t };
   if (has(t, /e-?mail|newsletter|mail\b/)) return { type: 'send_email', subject: t, body: `Hallo {{contact.first_name|du}},\n\n${t}` };
   if (has(t, /\btag\b|taggen|markier/)) return { type: 'add_tag', tags: [t.replace(/^.*?tag\s*:?\s*/i, '').slice(0, 40) || 'canvas'] };
@@ -158,7 +158,7 @@ export function flowchartToWorkflow(els: CanvasElement[]): { trigger: { type: st
       const t = byId.get(target);
       if (t?.type === 'diamond') {
         const outs = out.get(target) ?? [];
-        const yes = outs.find((o) => /^(ja|yes|true|wahr|ok)/.test(o.label)) ?? outs[0];
+        const yes = outs.find((o) => /^(ja|yes|oui|sí|true|wahr|ok)/.test(o.label)) ?? outs[0];
         const no = outs.find((o) => o !== yes);
         const branch = (o?: { to: string }) => {
           if (!o || seen.has(o.to)) return [];

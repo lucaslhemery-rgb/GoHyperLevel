@@ -4,6 +4,8 @@ import { domainAlias, normalizeDomain } from '../core/domains.js';
 import { HttpError, bad, notFound, str, text } from '../core/http.js';
 import { PERMISSIONS, cleanPermissions, grants, requiredPermission, visibleLocations } from '../core/permissions.js';
 import { isValidTz } from '../core/time.js';
+import { dataLang, dataText } from '../i18n/data.js';
+import { PERMISSION_TEXTS } from '../i18n/data/fixed-lists.js';
 import { hashPasswordAsync, id, now, slugify } from '../core/util.js';
 import { applySnapshot, exportSnapshot, snapshotSummary, validateSnapshot } from '../services/snapshots.js';
 import { knowledgeSummary, translateKnowledge, withoutKnowledge } from './knowledge-snapshot.js';
@@ -122,7 +124,7 @@ export const agencyModule: Module = {
       };
       return strip(result, 0);
     });
-    router.get('/api/permissions', 'user', () => PERMISSIONS);
+    router.get('/api/permissions', 'user', (ctx) => Object.fromEntries(Object.entries(PERMISSIONS).map(([k, v]) => [k, dataText(v, dataLang(ctx.req), PERMISSION_TEXTS)])));
 
     // --- white-label branding --------------------------------------------------
     const domainStatus = (d: string) => (d ? (db.get('SELECT status, message, checked_at FROM domains WHERE domain = ?', d) ?? { status: 'pending', message: '' }) : undefined);

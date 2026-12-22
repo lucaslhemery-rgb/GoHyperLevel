@@ -200,7 +200,8 @@ describe('the AI answers (pure)', () => {
     expect(inLanguage('en')).toContain('3 bis 6 Sätze auf Englisch');
     expect(inLanguage('es')).toContain('3 bis 6 Sätze auf Spanisch');
     expect(inLanguage('es-mx')).toContain('3 bis 6 Sätze auf Spanisch');
-    expect(inLanguage('fr')).toContain('3 bis 6 Sätze auf Deutsch');
+    expect(inLanguage('fr')).toContain('3 bis 6 Sätze auf Französisch');
+    expect(inLanguage('it')).toContain('3 bis 6 Sätze auf Deutsch');
     const long = promptTranscript('wort '.repeat(30_000));
     expect(long.length).toBeLessThan(62_000);
     expect(long).toContain('ausgelassen');

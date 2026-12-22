@@ -3,24 +3,25 @@ import { makeTranslator, type Translator } from './translate.js';
 
 /**
  * Texts the server builds for the web app's screens – catalogue names and descriptions, status lines, hints, labels of
- * built-in presets – in the app's language. Each area keeps a dictionary German → English and Spanish under
+ * built-in presets – in the app's language. Each area keeps a dictionary German → English, Spanish and French under
  * server/i18n/data/ (keys are the German texts in the code; `{v0}`, `{v1}` … stand for the values of a template
  * literal, see translate.ts). A route passes its answer through `localizeData` with the names of the fields that hold
  * such texts, or a single text through `dataText`. Only known texts are replaced, so names people typed and stored
  * values stay as they are. Requests without the header x-pghl-lang (other clients, the API) keep German.
  */
-export type DataLang = 'en' | 'es';
+export type DataLang = 'en' | 'es' | 'fr';
 
-/** One area's texts: the German text → its English and its Spanish version (same keys in both). */
+/** One area's texts: the German text → its English, its Spanish and its French version (same keys in all). */
 export interface DataDict {
   readonly en: Readonly<Record<string, string>>;
   readonly es: Readonly<Record<string, string>>;
+  readonly fr: Readonly<Record<string, string>>;
 }
 
 /** The language the web app asked for (header x-pghl-lang), or null for German and for every other client. */
 export function dataLang(req: IncomingMessage | undefined): DataLang | null {
   const lang = String(req?.headers['x-pghl-lang'] ?? '');
-  return lang === 'en' || lang === 'es' ? lang : null;
+  return lang === 'en' || lang === 'es' || lang === 'fr' ? lang : null;
 }
 
 const translators = new WeakMap<object, Translator>();

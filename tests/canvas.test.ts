@@ -294,6 +294,10 @@ flowchart LR
     expect(wf.steps[1]).toMatchObject({ amount: 2, unit: 'days' });
     expect(wf.steps[2].then[0].type).toBe('create_task');
     expect(wf.steps[2].else[0].type).toBe('send_sms');
+    // the same flowchart written in French
+    const fr = flowchartToWorkflow(mermaidToElements('flowchart LR\n A([Formulaire]) --> C[Attendre 3 heures] --> D{Réponse ?}\n D -->|Non| F[Envoyer un SMS]\n D -->|Oui| E[Appeler]', nid).elements);
+    expect(fr.steps[0]).toMatchObject({ type: 'wait', amount: 3, unit: 'hours' });
+    expect(fr.steps[1].else[0].type).toBe('send_sms');
   });
 });
 

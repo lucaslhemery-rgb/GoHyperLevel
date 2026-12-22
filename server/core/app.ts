@@ -27,6 +27,7 @@ import { serveStatic } from './static.js';
 import { sha256 } from './util.js';
 import { errorText } from '../i18n/errors-en.js';
 import { errorTextEs } from '../i18n/errors-es.js';
+import { errorTextFr } from '../i18n/errors-fr.js';
 import { dataText, type DataLang } from '../i18n/data.js';
 import { AI_PROBLEM_TEXTS } from '../i18n/data/status.js';
 
@@ -282,9 +283,9 @@ export function createApp(config: Config, modules: Module[]) {
 const bodylessMethod = (m: string) => m === 'GET' || m === 'HEAD' || m === 'OPTIONS';
 
 function send(res: ServerResponse, status: number, body: unknown, headers: Record<string, string> = {}) {
-  // Error texts in the web app's language (header x-pghl-lang: server/i18n/errors-en.ts, errors-es.ts). Other clients keep German.
+  // Error texts in the web app's language (header x-pghl-lang: server/i18n/errors-en.ts, errors-es.ts, errors-fr.ts). Other clients keep German.
   const lang = String((res.req as IncomingMessage | undefined)?.headers['x-pghl-lang'] ?? '');
-  const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : undefined;
+  const translate = lang === 'en' ? errorText : lang === 'es' ? errorTextEs : lang === 'fr' ? errorTextFr : undefined;
   if (translate && body && typeof body === 'object' && typeof (body as { error?: unknown }).error === 'string') {
     body = { ...(body as object), error: translate((body as { error: string }).error) };
   }

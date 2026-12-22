@@ -15,4 +15,8 @@ export const PM_TEMPLATE_TEXTS: DataDict = {
     'Vom unterschriebenen Vertrag bis zur Übergabe: Briefing, Zugänge, Kick-off, Einrichtung, Schulung, Abnahme.': 'Del contrato firmado a la entrega: briefing, accesos, kick-off, configuración, formación y aceptación.',
     'Konzept, Design, Entwicklung, Inhalte und Go-live – mit Kundenfreigaben und Abhängigkeiten.': 'Concepto, diseño, desarrollo, contenidos y lanzamiento – con aprobaciones del cliente y dependencias.',
   },
+  fr: {
+    'Vom unterschriebenen Vertrag bis zur Übergabe: Briefing, Zugänge, Kick-off, Einrichtung, Schulung, Abnahme.': 'Du contrat signé à la livraison : brief, accès, réunion de lancement, mise en place, formation, réception.',
+    'Konzept, Design, Entwicklung, Inhalte und Go-live – mit Kundenfreigaben und Abhängigkeiten.': 'Concept, design, développement, contenus et mise en ligne, avec validations du client et dépendances.',
+  },
 };

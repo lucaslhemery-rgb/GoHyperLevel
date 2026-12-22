@@ -117,6 +117,60 @@ export const STATUS_TEXTS: DataDict = {
     'Telefonat geführt': 'Llamada completada',
     'Deal angelegt': 'Oportunidad creada',
   },
+  fr: {
+    // telephony: what is still missing (Account SID, Auth Token, API Key SID … stay as Twilio names them)
+    'Twilio-Nummer': 'Numéro Twilio',
+    'Weiterleitungsnummer (dein Handy)': 'Numéro de renvoi (votre téléphone)',
+    // AI phone agent: Twilio's German voices
+    'Vicki – weiblich (Amazon Polly, neural)': 'Vicki, voix féminine (Amazon Polly, neuronale)',
+    'Daniel – männlich (Amazon Polly, neural)': 'Daniel, voix masculine (Amazon Polly, neuronale)',
+    'Google Neural2 F – weiblich': 'Google Neural2 F, voix féminine',
+    'Google Neural2 C – weiblich': 'Google Neural2 C, voix féminine',
+    'Google Neural2 B – männlich': 'Google Neural2 B, voix masculine',
+    'Google Neural2 D – männlich': 'Google Neural2 D, voix masculine',
+    'Google WaveNet F – weiblich': 'Google WaveNet F, voix féminine',
+    'Google WaveNet B – männlich': 'Google WaveNet B, voix masculine',
+    // payment methods (Stripe, PayPal, Mollie)
+    Karte: 'Carte',
+    'SEPA-Lastschrift': 'Prélèvement SEPA',
+    'Später bezahlen': 'Payer plus tard',
+    Kreditkarte: 'Carte de crédit',
+    'SEPA-Überweisung': 'Virement SEPA',
+    'PayPal (über Mollie)': 'PayPal (via Mollie)',
+    // invoices: number ranges and tax treatments
+    Rechnungen: 'Factures',
+    'Gutschriften / Rechnungskorrekturen': 'Avoirs / corrections de factures',
+    Stornorechnungen: "Factures d'annulation",
+    Angebote: 'Devis',
+    'Regelbesteuerung (19 % / 7 %)': 'Régime normal (19 % / 7 %)',
+    'Kleinunternehmer (§ 19 UStG)': 'Franchise en base de TVA (§ 19 UStG)',
+    'Reverse Charge (Steuerschuldner ist der Empfänger)': 'Autoliquidation (TVA due par le destinataire)',
+    'Innergemeinschaftliche Lieferung (steuerfrei)': 'Livraison intracommunautaire (exonérée)',
+    'Ausfuhrlieferung in ein Drittland (steuerfrei)': 'Exportation vers un pays tiers (exonérée)',
+    'Sonstige Steuerbefreiung (§ 4 UStG)': 'Autre exonération de TVA (§ 4 UStG)',
+    // record types that can be linked (associations)
+    Kontakt: 'Contact',
+    Kontakte: 'Contacts',
+    Deal: 'Opportunité',
+    Deals: 'Opportunités',
+    Aufgabe: 'Tâche',
+    Aufgaben: 'Tâches',
+    Firma: 'Entreprise',
+    Firmen: 'Entreprises',
+    // lead scoring: events that give points
+    'E-Mail geöffnet': 'E-mail ouvert',
+    'Link in E-Mail geklickt': 'Lien cliqué dans un e-mail',
+    'Formular ausgefüllt': 'Formulaire rempli',
+    'Seitenbesuch (Attribution)': 'Visite de page (attribution)',
+    'Termin gebucht': 'Rendez-vous réservé',
+    'Nachricht erhalten (jeder Kanal)': 'Message reçu (tous canaux)',
+    'Live-Chat-Nachricht': 'Message du chat en direct',
+    'WhatsApp-Nachricht': 'Message WhatsApp',
+    'SMS erhalten': 'SMS reçu',
+    'E-Mail-Antwort erhalten': 'Réponse par e-mail reçue',
+    'Telefonat geführt': 'Appel téléphonique effectué',
+    'Deal angelegt': 'Opportunité créée',
+  },
 };
 
 /**
@@ -151,5 +205,18 @@ export const AI_PROBLEM_TEXTS: DataDict = {
     'Die KI ist nicht eingerichtet.': 'La IA no está configurada.',
     'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
       'Ya hiciste {v0} preguntas a la IA en la última hora; mientras tanto responden reglas fijas.',
+  },
+  fr: {
+    'Der KI-Assistent ist aus.': "L'assistant IA est désactivé.",
+    'Kein {v0}-API-Schlüssel hinterlegt.': "Aucune clé d'API {v0} enregistrée.",
+    'Monatslimit des KI-Assistenten erreicht ({v0} von {v1} US-Dollar). Das Limit lässt sich unter Einstellungen → KI-Assistent erhöhen.':
+      "Limite mensuelle de l'assistant IA atteinte ({v0} sur {v1} dollars US). Vous pouvez l'augmenter dans Paramètres → Assistant IA.",
+    'Token-Limit des KI-Assistenten erreicht ({v0} von {v1}). Das Limit lässt sich unter Einstellungen → KI-Assistent erhöhen.':
+      "Limite de jetons de l'assistant IA atteinte ({v0} sur {v1}). Vous pouvez l'augmenter dans Paramètres → Assistant IA.",
+    'Das Modul KI-Assistent fehlt.': 'Le module Assistant IA est absent.',
+    'Der KI-Assistent ist nicht verfügbar.': "L'assistant IA n'est pas disponible.",
+    'Die KI ist nicht eingerichtet.': "L'IA n'est pas configurée.",
+    'Du hast in der letzten Stunde schon {v0} Fragen an die KI gestellt – bis dahin antworten feste Regeln.':
+      "Vous avez déjà posé {v0} questions à l'IA au cours de la dernière heure : d'ici là, des règles fixes répondent.",
   },
 };

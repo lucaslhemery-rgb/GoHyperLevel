@@ -57,9 +57,9 @@ export function parseTaskArgs(text: string, o: { today: string; mentions: string
     if (!m[3] && iso < o.today) iso = `${year + 1}-${String(mon).padStart(2, '0')}-${String(day).padStart(2, '0')}`;
     return iso;
   });
-  take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(heute|morgen|übermorgen|uebermorgen)(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
+  take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(heute|morgen|übermorgen|uebermorgen|today|tomorrow|aujourd['’]hui|demain|après-demain)(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
     const w = m[1].toLowerCase();
-    return addDaysYmd(o.today, w === 'heute' ? 0 : w === 'morgen' ? 1 : 2);
+    return addDaysYmd(o.today, /^(heute|today|aujourd)/.test(w) ? 0 : /^(morgen|tomorrow|demain)$/.test(w) ? 1 : 2);
   });
   take(new RegExp(`(?<![\\p{L}\\p{N}])${lead}(?:(?:nächsten|nächste|kommenden)\\s+)?(montag|dienstag|mittwoch|donnerstag|freitag|samstag|sonntag)(?![\\p{L}\\p{N}])`, 'iu'), (m) => {
     const want = WEEKDAYS[m[1].toLowerCase()];

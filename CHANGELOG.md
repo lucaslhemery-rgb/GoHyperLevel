@@ -6,6 +6,13 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
 
 ## [Unreleased]
 
+### Added
+- **French server texts:** error messages, the workflow catalogue, templates, status lines, the briefing, the focus of the day and spoken
+  replies are translated into French. Access areas, role presets, warm-up plans, review tones and a few other fixed lists that were German
+  in every language now follow the chosen language, too.
+- **Small helpers that only read German:** `/aufgabe` in the team chat also takes *demain* and *tomorrow*, a flowchart on the canvas may say
+  *Attendre 2 jours* and *Oui* / *Non*, and a form field called *Objet* or *Asunto* becomes the subject of the ticket.
+
 ### Fixed
 - **Labels that were never translated:** some 250 labels that are the same in German and English (*Status*, *Team*, *Name*, *E-Mail* …) and a
   few German tabs and badges (*Attribution*, *Surveys*, the calculator's results) now follow the chosen language.

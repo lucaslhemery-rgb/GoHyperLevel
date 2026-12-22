@@ -25,4 +25,13 @@ export const AGENT_TEXTS: DataDict = {
     'Lege eine Aufgabe für morgen an': 'Crea una tarea para mañana',
     'Gelöschter Agent': 'Agente eliminado',
   },
+  fr: {
+    'Allround-Assistent für das ganze CRM: findet, fasst zusammen, legt an und erledigt Aufgaben im Auftrag des Nutzers.':
+      "Assistant polyvalent pour tout le CRM : il trouve, résume, crée et termine des tâches à la demande de l'utilisateur.",
+    'Was ist heute wichtig?': "Qu'est-ce qui est important aujourd'hui ?",
+    'Fasse die ungelesenen Nachrichten zusammen': 'Résumez les messages non lus',
+    'Welche Deals stehen kurz vor dem Abschluss?': 'Quelles opportunités sont proches de la signature ?',
+    'Lege eine Aufgabe für morgen an': 'Créez une tâche pour demain',
+    'Gelöschter Agent': 'Agent supprimé',
+  },
 };

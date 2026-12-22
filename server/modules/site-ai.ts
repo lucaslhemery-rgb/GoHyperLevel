@@ -66,7 +66,7 @@ const HOUR = 3600_000;
 const LOC = { location_id: { type: 'string', description: 'Sub-Account/Projekt-ID (aus ghl_list_projects)' } };
 const obj = (props: Record<string, any>, required: string[] = []) => ({ type: 'object', properties: props, required, additionalProperties: false });
 /** Page languages other than German, for the note that the legal texts are German (the adjective of "eine … Seite"). */
-const FOREIGN_PAGE: Record<string, string> = { en: 'englische', es: 'spanische' };
+const FOREIGN_PAGE: Record<string, string> = { en: 'englische', es: 'spanische', fr: 'französische' };
 
 export const EXAMPLES = [
   'Landingpage für meinen Malerbetrieb in Köln: kostenloses Angebot für Innenanstrich anfordern.',

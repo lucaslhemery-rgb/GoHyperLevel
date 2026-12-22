@@ -41,7 +41,7 @@ describe('waitlist mode: when it is on', () => {
     expect(backUrl('/start', 'consent', 'en')).toBe('/start?wl=consent&lang=en#warteliste');
     // Spanish is the third language; anything unknown falls back to German
     expect(parseWaitlist({ email: 'ana@example.es', consent: '1', lang: 'es' })).toMatchObject({ ok: true, entry: { lang: 'es' } });
-    expect(parseWaitlist({ email: 'ana@example.es', consent: '1', lang: 'fr' })).toMatchObject({ ok: true, entry: { lang: 'de' } });
+    expect(parseWaitlist({ email: 'ana@example.es', consent: '1', lang: 'it' })).toMatchObject({ ok: true, entry: { lang: 'de' } });
     expect(backUrl('/start', 'ok', 'es')).toBe('/start?wl=ok&lang=es#warteliste');
   });
 
@@ -163,7 +163,7 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     expect(en.body).toContain('<html lang="en">');
     expect(en.body).toContain('Join the waitlist');
     expect((await page('/start?lang=de', { 'accept-language': 'en' })).body).toContain('<html lang="de">');
-    // Spanish: by the browser's first choice or ?lang=es, with links to the other two languages
+    // Spanish: by the browser's first choice or ?lang=es, with links to the other languages
     const es = await page('/start', { 'accept-language': 'es-ES,es;q=0.9,en;q=0.5' });
     expect(es.body).toContain('<html lang="es">');
     expect(es.body).toContain('La nube llega pronto');
@@ -173,6 +173,10 @@ describe('cloud mode without Stripe (waitlist on by itself)', () => {
     expect((await page('/start?lang=es', { 'accept-language': 'en' })).body).toContain('<html lang="es">');
     expect((await page('/start?lang=es&wl=ok')).body).toContain('¡Gracias! Te avisaremos en cuanto se lance la nube.');
     expect((await page('/start')).body).toContain('<a href="/start?lang=es" hreflang="es" lang="es">Español</a>');
+    const fr = await page('/start', { 'accept-language': 'fr-FR,fr;q=0.9,en;q=0.5' });
+    expect(fr.body).toContain('<html lang="fr">');
+    expect(fr.body).toContain('Le cloud arrive bientôt');
+    expect(fr.body).toContain('<input type="hidden" name="lang" value="fr">');
   });
 
   it('refuses every signup route – no signup row, no account, no mail, no Checkout', async () => {

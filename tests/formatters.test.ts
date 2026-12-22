@@ -147,6 +147,8 @@ describe('dates: parsing and formatting', () => {
     expect(dateOp('weekday', '2026-10-05', { tz: BER, lang: 'en' })).toBe('Monday');
     expect(formatDate(at, 'long', BER, 'es')).toBe('jueves, 31 de diciembre de 2026');
     expect(dateOp('weekday', '2026-10-05', { tz: BER, lang: 'es' })).toBe('lunes');
+    expect(formatDate(at, 'long', BER, 'fr')).toBe('jeudi 31 décembre 2026');
+    expect(dateOp('weekday', '2026-10-05', { tz: BER, lang: 'fr' })).toBe('lundi');
     expect(dateOp('weekday', '2026-10-04', { tz: BER, pattern: 'number' })).toBe(7);
     expect(() => dateOp('format', 'nope')).toThrow(/kein Datum/);
   });
