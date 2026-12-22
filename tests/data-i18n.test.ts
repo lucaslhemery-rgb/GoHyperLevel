@@ -45,6 +45,8 @@ describe('server texts in the web app language', () => {
     expect(localizeData(body, null, DICT, ['category'])).toBe(body);
     expect(dataText('Zahlungen', 'en', DICT)).toBe('Payments');
     expect(dataText('Fehlt: Auth Token', 'fr', DICT)).toBe("Il manque : Jeton d'authentification");
+    expect(dataText('Fehlt: Liste des clients', 'fr', DICT)).toBe('Il manque : Liste des clients');
+    expect(dataText('Fehlt: der Name', 'fr', DICT)).toBe('Fehlt: der Name');
     expect(dataText('Zahlungen', null, DICT)).toBe('Zahlungen');
   });
 });

@@ -19,6 +19,8 @@ import {
   removeTags,
   upsertContact,
 } from '../services/contacts.js';
+import { localizeActivities } from '../i18n/activities.js';
+import { dataLang } from '../i18n/data.js';
 import { unsubscribeToken } from '../services/messaging.js';
 import { contactScopeClause, maskRow, resolve, scopeClause } from '../services/record-access.js';
 
@@ -193,7 +195,7 @@ export const contactsModule: Module = {
         name: contactName(c),
         notes: db.all('SELECT n.*, u.name AS user_name FROM notes n LEFT JOIN users u ON u.id = n.user_id WHERE n.contact_id = ? ORDER BY n.created_at DESC', c.id),
         tasks: db.all('SELECT * FROM tasks WHERE contact_id = ? ORDER BY done, due_at', c.id),
-        activities: parseRows(db.all('SELECT * FROM activities WHERE contact_id = ? ORDER BY created_at DESC LIMIT 100', c.id), ['data']),
+        activities: localizeActivities(parseRows(db.all('SELECT * FROM activities WHERE contact_id = ? ORDER BY created_at DESC LIMIT 100', c.id), ['data']), dataLang(ctx.req)),
       };
     });
 
@@ -365,7 +367,7 @@ export const contactsModule: Module = {
     router.get('/api/activities', 'location', (ctx) => {
       // A person with a limited view sees the activity of the contacts they may open.
       const scope = contactScopeClause(resolve(app, ctx), 'a.contact_id');
-      return parseRows(
+      const rows = parseRows(
         db.all(
           `SELECT a.*, c.first_name, c.last_name, c.email FROM activities a LEFT JOIN contacts c ON c.id = a.contact_id
            WHERE a.location_id = ?${scope ? ` AND ${scope.sql}` : ''} ORDER BY a.created_at DESC LIMIT ?`,
@@ -375,6 +377,7 @@ export const contactsModule: Module = {
         ),
         ['data'],
       );
+      return localizeActivities(rows, dataLang(ctx.req));
     });
 
     // --- one-click unsubscribe (linked from every email) --------------------

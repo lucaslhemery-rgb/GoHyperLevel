@@ -4,16 +4,21 @@
  * with anything in the gaps (the values are translated too, when they are known texts such as field names; a value
  * that stays German prose keeps the whole text German). Lines joined
  * with " · " are translated part by part. Unknown texts stay as they are.
+ *
+ * `keepValues` is for sentences whose values are names and typed text (the contact's history): the sentence is translated
+ * whatever language a value is in, a list of known words inside it ("Newsletter, Statistik") word by word, and a text that
+ * matches no sentence is left alone as a whole.
  */
 export type Translator = (de: string) => string;
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 /** Longer texts are not matched against the patterns (exact keys still are). */
 const MAX_LENGTH = 2000;
-/** A value left in German prose: filling it into an English frame would give a half-German sentence. */
-const GERMAN = /[äöüÄÖÜß]|\b(der|die|das|des|dem|den|ein|eine|einen|einer|eines|und|oder|nicht|ist|sind|für|von|vom|mit|im|zum|zur|bei|kein|keine|fehlt|ungültig)\b/i;
+/** A value left in German prose: filling it into an English frame would give a half-German sentence. "des" is not in the list:
+ * it is French, too ("Liste des clients"). */
+const GERMAN = /[äöüÄÖÜß]|\b(der|die|das|dem|den|ein|eine|einen|einer|eines|und|oder|nicht|ist|sind|für|von|vom|mit|im|zum|zur|bei|kein|keine|fehlt|ungültig)\b/i;
 
-export function makeTranslator(map: Record<string, string>): Translator {
+export function makeTranslator(map: Readonly<Record<string, string>>, opts: { keepValues?: boolean } = {}): Translator {
   let patterns: { re: RegExp; en: string; frame: number }[] | undefined;
   const compiled = () =>
     (patterns ??= Object.entries(map)
@@ -38,11 +43,15 @@ export function makeTranslator(map: Record<string, string>): Translator {
       if (!m) continue;
       const vals = m.slice(1).map((v) => {
         const en = t(v ?? '', depth + 1);
-        return { en, german: en === v && GERMAN.test(v) };
+        return { en, german: !opts.keepValues && en === v && GERMAN.test(v) };
       });
       // a value we cannot translate keeps the whole text German rather than mixing the two languages
       if (vals.some((v) => v.german)) continue;
       return p.en.replace(/\{v(\d)\}/g, (_, i: string) => vals[Number(i)]?.en ?? '');
+    }
+    if (opts.keepValues) {
+      const parts = depth ? de.split(', ') : [];
+      return parts.length > 1 && parts.every((x) => t(x, depth + 1) !== x || map[x] !== undefined) ? parts.map((x) => t(x, depth + 1)).join(', ') : de;
     }
     if (de.includes(' · ')) return de.split(' · ').map((x) => t(x, depth + 1)).join(' · ');
     return de;

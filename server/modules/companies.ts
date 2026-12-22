@@ -4,6 +4,8 @@ import { parseJson, parseRows } from '../core/db.js';
 import { HttpError, bad, notFound, num, str, text, type Ctx, clampLimit } from '../core/http.js';
 import { sliceTimer } from '../core/perf.js';
 import { id, normalizePhone, now } from '../core/util.js';
+import { localizeActivities } from '../i18n/activities.js';
+import { dataLang } from '../i18n/data.js';
 import { contactName, getContact } from '../services/contacts.js';
 import { maskRow, permits, resolve, scopeClause, type Who } from '../services/record-access.js';
 import {
@@ -664,7 +666,7 @@ export const companiesModule: Module = {
       const notes = S.notes(loc, 'company', c.id);
       const timeline = [
         ...own.map((a) => ({ id: a.id, at: a.created_at, kind: 'company', type: a.type, summary: a.summary, by: a.user_name ?? null })),
-        ...contactActs.map((a) => ({ id: a.id, at: a.created_at, kind: 'contact', type: a.type, summary: a.summary, contact_id: a.contact_id, contact_name: contactName(a) })),
+        ...localizeActivities(contactActs, dataLang(ctx.req)).map((a) => ({ id: a.id, at: a.created_at, kind: 'contact', type: a.type, summary: a.summary, contact_id: a.contact_id, contact_name: contactName(a) })),
         ...notes.map((n) => ({ id: n.id, at: n.created_at, kind: 'note', type: 'note', summary: n.body.slice(0, 200), by: n.user_name ?? null })),
       ]
         .sort((x, y) => (x.at < y.at ? 1 : -1))

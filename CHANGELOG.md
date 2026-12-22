@@ -22,6 +22,8 @@ production deploy. The Android app keeps its own version (`versionName` 1.0.x).
   few German tabs and badges (*Attribution*, *Surveys*, the calculator's results) now follow the chosen language.
 - **Words with two meanings:** the left alignment in the e-mail designer read "Links" in English, a repeating task "All 2 weeks", and the views of
   a help article "Calls". Each meaning has its own text now.
+- **German lines in the contact's history:** what happened to a contact (tags, e-mails, appointments, payments, courses …) and the names of the
+  workflow templates now show in the app's language. The database and the API keep the German text.
 
 ## [1.0.82] – 2026-12-20
 
